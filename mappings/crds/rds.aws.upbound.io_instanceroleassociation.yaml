@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: InstanceRoleAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.dbInstanceIdentifier
+    - spec.forProvider.featureName
+    - spec.forProvider.region
+    - spec.forProvider.roleArn
+statusFields:
+    - status.atProvider.dbInstanceIdentifier
+    - status.atProvider.featureName
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.roleArn

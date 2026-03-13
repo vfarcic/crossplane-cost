@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: ProxyTarget
+    version: v1beta1
+specFields:
+    - spec.forProvider.dbClusterIdentifier
+    - spec.forProvider.dbInstanceIdentifier
+    - spec.forProvider.dbProxyName
+    - spec.forProvider.region
+    - spec.forProvider.targetGroupName
+statusFields:
+    - status.atProvider.dbClusterIdentifier
+    - status.atProvider.dbInstanceIdentifier
+    - status.atProvider.dbProxyName
+    - status.atProvider.endpoint
+    - status.atProvider.id
+    - status.atProvider.port
+    - status.atProvider.rdsResourceId
+    - status.atProvider.region
+    - status.atProvider.targetArn
+    - status.atProvider.targetGroupName
+    - status.atProvider.trackedClusterId
+    - status.atProvider.type

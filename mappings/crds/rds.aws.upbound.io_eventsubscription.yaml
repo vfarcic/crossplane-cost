@@ -1,0 +1,24 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: EventSubscription
+    version: v1beta1
+specFields:
+    - spec.forProvider.enabled
+    - spec.forProvider.eventCategories
+    - spec.forProvider.region
+    - spec.forProvider.snsTopic
+    - spec.forProvider.sourceIds
+    - spec.forProvider.sourceType
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.customerAwsId
+    - status.atProvider.enabled
+    - status.atProvider.eventCategories
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.snsTopic
+    - status.atProvider.sourceIds
+    - status.atProvider.sourceType
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

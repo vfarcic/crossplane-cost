@@ -1,0 +1,36 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: Proxy
+    version: v1beta1
+specFields:
+    - spec.forProvider.auth
+    - spec.forProvider.debugLogging
+    - spec.forProvider.defaultAuthScheme
+    - spec.forProvider.endpointNetworkType
+    - spec.forProvider.engineFamily
+    - spec.forProvider.idleClientTimeout
+    - spec.forProvider.region
+    - spec.forProvider.requireTls
+    - spec.forProvider.roleArn
+    - spec.forProvider.tags
+    - spec.forProvider.targetConnectionNetworkType
+    - spec.forProvider.vpcSecurityGroupIds
+    - spec.forProvider.vpcSubnetIds
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.auth
+    - status.atProvider.debugLogging
+    - status.atProvider.defaultAuthScheme
+    - status.atProvider.endpoint
+    - status.atProvider.endpointNetworkType
+    - status.atProvider.engineFamily
+    - status.atProvider.id
+    - status.atProvider.idleClientTimeout
+    - status.atProvider.region
+    - status.atProvider.requireTls
+    - status.atProvider.roleArn
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.targetConnectionNetworkType
+    - status.atProvider.vpcSecurityGroupIds
+    - status.atProvider.vpcSubnetIds

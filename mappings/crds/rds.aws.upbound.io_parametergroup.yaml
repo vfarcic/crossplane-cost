@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: ParameterGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.description
+    - spec.forProvider.family
+    - spec.forProvider.parameter
+    - spec.forProvider.region
+    - spec.forProvider.skipDestroy
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.family
+    - status.atProvider.id
+    - status.atProvider.parameter
+    - status.atProvider.region
+    - status.atProvider.skipDestroy
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

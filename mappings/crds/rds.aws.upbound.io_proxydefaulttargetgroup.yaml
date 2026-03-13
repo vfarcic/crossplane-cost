@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: ProxyDefaultTargetGroup
+    version: v1beta2
+specFields:
+    - spec.forProvider.connectionPoolConfig.connectionBorrowTimeout
+    - spec.forProvider.connectionPoolConfig.initQuery
+    - spec.forProvider.connectionPoolConfig.maxConnectionsPercent
+    - spec.forProvider.connectionPoolConfig.maxIdleConnectionsPercent
+    - spec.forProvider.connectionPoolConfig.sessionPinningFilters
+    - spec.forProvider.dbProxyName
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.connectionPoolConfig.connectionBorrowTimeout
+    - status.atProvider.connectionPoolConfig.initQuery
+    - status.atProvider.connectionPoolConfig.maxConnectionsPercent
+    - status.atProvider.connectionPoolConfig.maxIdleConnectionsPercent
+    - status.atProvider.connectionPoolConfig.sessionPinningFilters
+    - status.atProvider.dbProxyName
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.region

@@ -1,0 +1,33 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: GlobalCluster
+    version: v1beta1
+specFields:
+    - spec.forProvider.databaseName
+    - spec.forProvider.deletionProtection
+    - spec.forProvider.engine
+    - spec.forProvider.engineLifecycleSupport
+    - spec.forProvider.engineVersion
+    - spec.forProvider.forceDestroy
+    - spec.forProvider.region
+    - spec.forProvider.sourceDbClusterIdentifier
+    - spec.forProvider.storageEncrypted
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.databaseName
+    - status.atProvider.deletionProtection
+    - status.atProvider.endpoint
+    - status.atProvider.engine
+    - status.atProvider.engineLifecycleSupport
+    - status.atProvider.engineVersion
+    - status.atProvider.engineVersionActual
+    - status.atProvider.forceDestroy
+    - status.atProvider.globalClusterMembers
+    - status.atProvider.globalClusterResourceId
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.sourceDbClusterIdentifier
+    - status.atProvider.storageEncrypted
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

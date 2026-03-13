@@ -1,0 +1,22 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: ClusterEndpoint
+    version: v1beta1
+specFields:
+    - spec.forProvider.clusterIdentifier
+    - spec.forProvider.customEndpointType
+    - spec.forProvider.excludedMembers
+    - spec.forProvider.region
+    - spec.forProvider.staticMembers
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.clusterIdentifier
+    - status.atProvider.customEndpointType
+    - status.atProvider.endpoint
+    - status.atProvider.excludedMembers
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.staticMembers
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

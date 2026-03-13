@@ -1,7 +1,7 @@
 # PRD: Crossplane Cost Visibility
 
 **Created**: 2026-03-13
-**Status**: Planning
+**Status**: In Progress
 **Priority**: High
 
 ## Executive Summary
@@ -20,6 +20,78 @@ Crossplane users have no visibility into what their managed resources cost. Clou
 - Mapping covers the top 20-30 most common resource types across AWS, Azure, and GCP
 - New provider releases trigger automated mapping updates via AI
 
+## Design Decisions
+
+### OpenCost Integration
+
+- OpenCost's `Service` field uses AWS CUR `line_item_product_code` values (e.g., `AmazonRDS`, `AmazonEC2`, `AmazonS3`) — not friendly display names. The mapping file must use these exact codes.
+- OpenCost's `ProviderID` field contains the cloud resource ARN (from CUR `line_item_resource_id`). This is the primary key for correlating a Crossplane MR to its actual billing data.
+- OpenCost is optional — the controller starts with static pricing via AWS Pricing API (Milestone 2). OpenCost integration for actual costs comes later (Milestone 4).
+
+### Cost Correlation
+
+- **Primary**: Match `status.atProvider.arn` (or `status.atProvider.id`) from the Crossplane MR against OpenCost's `providerID` field
+- **Secondary**: Tag-based matching via `crossplane-mr` tag in billing data
+- **Fallback**: Static pricing lookup from AWS Pricing API based on MR spec fields
+
+### Static Pricing Estimates
+
+- Use AWS Pricing API with spec fields mapped to pricing filter keys
+- Value mappings translate between Crossplane values and AWS Pricing API values (e.g., Crossplane `postgres` → Pricing API `PostgreSQL`)
+- Each mapping entry includes the `pricingServiceCode` for the AWS Pricing API
+
+### AI Mapping Generation Approach
+
+- Start with a **Claude Code skill/prompt** to generate mappings interactively from Crossplane CRDs
+- Iterate on prompt quality using real CRDs until output is consistently accurate
+- Convert the proven prompt into automation (GitHub Action/CLI tool) once validated
+- This avoids investing in tooling before the prompt is right
+
+### Single Unified Mapping File
+
+- Use a single `mappings/resources.yaml` for all providers (AWS, Azure, GCP) instead of per-provider files
+- Each entry is self-describing via `cloud.provider` field
+- Controller loads one file at startup, builds one in-memory map keyed by `apiGroup/kind/version` for O(1) lookup
+- The mapping file must be built before the controller or kubectl plugin — everything depends on it
+
+### Two-Stage Mapping Population
+
+- The mapping file is populated in two stages:
+  - **Stage 1 (Go code)**: Fetches CRD schemas, writes entries with `crossplane` and `crd` sections populated, `cloud`/`correlation`/`pricing` sections empty
+  - **Stage 2 (AI skill)**: Reads the file, finds entries with empty `cloud` section (= unmapped), uses `crd.specFields` and `crd.statusFields` to infer billing mappings, fills them in
+- An unmapped resource = an entry where `cloud` is empty
+- Re-running fetch on a new provider version adds new entries without touching existing mapped ones
+
+### CRD Source
+
+- Fetch CRD schemas from GitHub raw YAML: `https://raw.githubusercontent.com/upbound/provider-aws/main/package/crds/{apiGroup}_{plural}.yaml`
+- No authentication needed, pure Kubernetes CRD YAML with full OpenAPI v3 schema
+- Alternative sources for future consideration: OCI registry (`xpkg.upbound.io`), Upbound Marketplace MCP Server
+
+### Two-Phase Mapping Pipeline (A1/A2)
+
+- **Phase A1**: Claude Code skill + Go CRD fetch code for interactive mapping generation. Validates prompt quality with real CRDs.
+- **Phase A2**: Convert to standalone executable agent that can run in GitHub Actions, locally, or anywhere else. Automated pipeline triggered on provider releases.
+
+### Config-Driven CRD Discovery
+
+- Instead of hardcoding individual target resources, provider families are listed in `config/providers.yaml`
+- All CRDs for each family are discovered automatically via the GitHub tree API
+- This scales better: adding a family discovers all its resource types, not just hand-picked ones
+- Config supports multiple providers, each with `repo`, `domain`, and `families` fields — ready for Azure/GCP without code changes
+
+### CRD Field Filtering
+
+- Crossplane `*Ref`, `*Refs`, and `*Selector` fields are filtered out during CRD parsing
+- These are Crossplane reference plumbing (cross-resource links, label selectors) with no relevance to billing
+- Reduces field count significantly, saving context tokens when the AI skill processes CRD data
+
+### Split CRD Storage
+
+- CRD field data (`specFields`, `statusFields`) is stored in separate files under `mappings/crds/` (one file per resource type, e.g., `rds.aws.upbound.io_instance.yaml`)
+- `mappings/resources.yaml` contains only the runtime mapping data: `crossplane`, `cloud`, `correlation`, `pricing`
+- This keeps the mapping file lean for controller consumption and allows the AI skill to load CRD data selectively per resource
+
 ## Components
 
 ### 1. Kubernetes Controller
@@ -28,9 +100,9 @@ Watches Crossplane managed resources and writes cost annotations.
 
 **Responsibilities:**
 - Watch all Crossplane MRs in the cluster
-- For running resources: query OpenCost Cloud Costs API to get actual cost, correlate with MR via tags or `status.atProvider` resource ID (e.g., ARN)
-- For pre-deploy resources: look up estimated cost from cloud pricing APIs based on MR spec fields (instance type, region, storage size, etc.)
-- Write cost as annotations on the MR (e.g., `cost.crossplane-cost/monthly`, `cost.crossplane-cost/source: actual|estimate`)
+- For running resources: query OpenCost Cloud Costs API to get actual cost, correlate with MR via `status.atProvider` ARN matched against OpenCost `providerID`
+- For pre-deploy resources: look up estimated cost from AWS Pricing API based on MR spec fields mapped through the provider-to-billing mapping
+- Write cost as annotations on the MR: `cost.crossplane-cost/monthly`, `cost.crossplane-cost/source: actual|estimate`
 - Refresh costs on a configurable interval
 
 ### 2. kubectl Plugin
@@ -54,59 +126,133 @@ my-mysql      True    True     15d   $128.00
 
 ### 3. Provider-to-Billing Mapping
 
-A mapping file that translates Crossplane MR kinds to cloud billing service names and identifies which spec fields drive pricing.
+A YAML mapping file that translates Crossplane MR kinds to cloud billing services and identifies which spec fields drive pricing.
 
-**Mapping structure (per resource type):**
-- Crossplane API group/kind → Cloud billing service name
-- Spec fields that drive pricing (instance type, storage, region, etc.)
-- Pricing dimensions (per-hour, per-GB, per-request, etc.)
-
-**Example:**
+**Mapping schema (`mappings/resources.yaml`):**
 ```yaml
+apiVersion: cost.crossplane-cost/v1alpha1
+kind: ResourceMappings
+metadata:
+  generatedAt: "2026-03-13T00:00:00Z"
 mappings:
-  - apiGroup: rds.aws.upbound.io
-    kind: Instance
-    billingService: "Amazon Relational Database Service"
-    pricingFields:
-      - specPath: spec.forProvider.instanceClass
-        dimension: instance-type
-      - specPath: spec.forProvider.allocatedStorage
-        dimension: storage-gb
-      - specPath: spec.forProvider.region
-        dimension: region
+  # Fully mapped resource (after AI skill fills in cloud/correlation/pricing)
+  - crossplane:
+      apiGroup: rds.aws.upbound.io
+      kind: Instance
+      version: v1beta3
+    cloud:
+      provider: AWS
+      service: AmazonRDS
+      category: Other
+    correlation:
+      arnPath: status.atProvider.arn
+      idPath: status.atProvider.id
+    pricing:
+      pricingServiceCode: AmazonRDS
+      regionPath: spec.forProvider.region
+      dimensions:
+        - specPath: spec.forProvider.instanceClass
+          pricingKey: instanceType
+          pricingDimension: Hrs
+        - specPath: spec.forProvider.engine
+          pricingKey: databaseEngine
+          valueMapping:
+            postgres: PostgreSQL
+            mysql: MySQL
+
+  # Unmapped resource (after Stage 1 only, cloud/correlation/pricing empty)
+  - crossplane:
+      apiGroup: sqs.aws.upbound.io
+      kind: Queue
+      version: v1beta2
+    cloud: {}
+    correlation: {}
+    pricing: {}
 ```
 
-**Scope:** Start with the top 20-30 most common resources across AWS, Azure, and GCP. Return "cost unavailable" for unmapped kinds. Ship the mapping as a configurable file so users can extend it.
+**CRD fields (`mappings/crds/rds.aws.upbound.io_instance.yaml`):**
+```yaml
+crossplane:
+  apiGroup: rds.aws.upbound.io
+  kind: Instance
+  version: v1beta3
+specFields:
+  - spec.forProvider.instanceClass
+  - spec.forProvider.allocatedStorage
+  - spec.forProvider.engine
+  - spec.forProvider.region
+  - spec.forProvider.storageType
+  - spec.forProvider.multiAz
+statusFields:
+  - status.atProvider.arn
+  - status.atProvider.id
+```
+
+CRD field data is stored separately to keep `resources.yaml` lean. The AI skill reads CRD files from `mappings/crds/` when inferring billing mappings. The controller only loads `resources.yaml`.
+
+**Target AWS resources (initial 20):**
+
+| API Group | Kind | CUR Service |
+|-----------|------|-------------|
+| rds.aws.upbound.io | Instance | AmazonRDS |
+| rds.aws.upbound.io | Cluster | AmazonRDS |
+| s3.aws.upbound.io | Bucket | AmazonS3 |
+| ec2.aws.upbound.io | Instance | AmazonEC2 |
+| ec2.aws.upbound.io | VPC | AmazonVPC |
+| ec2.aws.upbound.io | Subnet | AmazonVPC |
+| ec2.aws.upbound.io | SecurityGroup | AmazonVPC |
+| ec2.aws.upbound.io | EIP | AmazonEC2 |
+| ec2.aws.upbound.io | NATGateway | AmazonEC2 |
+| eks.aws.upbound.io | Cluster | AmazonEKS |
+| eks.aws.upbound.io | NodeGroup | AmazonEKS |
+| elbv2.aws.upbound.io | LB | AWSELB |
+| lambda.aws.upbound.io | Function | AWSLambda |
+| dynamodb.aws.upbound.io | Table | AmazonDynamoDB |
+| elasticache.aws.upbound.io | Cluster | AmazonElastiCache |
+| elasticache.aws.upbound.io | ReplicationGroup | AmazonElastiCache |
+| cloudfront.aws.upbound.io | Distribution | AmazonCloudFront |
+| sqs.aws.upbound.io | Queue | AmazonSQS |
+| sns.aws.upbound.io | Topic | AmazonSNS |
+| route53.aws.upbound.io | Zone | AmazonRoute53 |
+
+Return "cost unavailable" for unmapped kinds. Ship the mapping as a configurable file so users can extend it.
 
 ### 4. AI-Driven Mapping Pipeline
 
-A GitHub Action that automatically generates mapping updates when new Crossplane provider versions are released.
+Generates billing mapping entries for Crossplane resources using a two-stage approach.
 
-**Process:**
-1. Trigger on new release of watched Crossplane providers (e.g., `upbound/provider-aws`)
-2. Extract CRD schemas from the release
-3. Diff against existing mappings to identify new/changed resource types
-4. AI analyzes new CRDs — infers billing service, pricing fields, and dimensions from field names and API group
-5. Generate a PR with proposed mapping additions/updates
-6. Human review and merge
+**Stage 1 — CRD Fetch (Go code, deterministic):**
+1. Read `config/providers.yaml` for provider families to discover
+2. Discover all CRDs per family via GitHub tree API
+3. Fetch each CRD YAML from GitHub raw
+4. Parse CRD OpenAPI v3 schema to extract `spec.forProvider` and `status.atProvider` field paths (filtering out `*Ref`/`*Refs`/`*Selector` plumbing)
+5. Load existing `mappings/resources.yaml`
+6. For each resource not already in the file, add an entry with `crossplane` populated, `cloud`/`correlation`/`pricing` empty
+7. Write CRD field data to `mappings/crds/{apiGroup}_{kind}.yaml`
+8. Write updated mapping file
 
-**Why AI works here:**
+**Stage 2 — AI Mapping (Claude Code skill or agent):**
+1. Read `mappings/resources.yaml`
+2. Find entries where `cloud` section is empty (= unmapped)
+3. For each unmapped entry, load its CRD fields from `mappings/crds/` and use `specFields` and `statusFields` to infer:
+   - The AWS CUR `line_item_product_code` (from the API group)
+   - Which `status.atProvider` field contains the ARN or resource ID
+   - Which `spec.forProvider` fields drive pricing and their AWS Pricing API filter keys
+   - Value mappings between Crossplane field values and Pricing API values
+4. Fill in `cloud`, `correlation`, and `pricing` sections
+
+**Why AI works for Stage 2:**
 - CRD field names are descriptive (`instanceClass`, `allocatedStorage`)
 - Cloud service names are inferrable from API groups (`rds.aws.upbound.io` → RDS)
 - Pricing patterns are well-known per service type
 - Not safety-critical — wrong mapping results in "cost unavailable", not wrong data
 
-## Cost Correlation Strategies
-
-For linking a Crossplane MR to its cloud billing line item:
-
-1. **Tags** (preferred): Ensure MRs have a consistent tag (e.g., `crossplane-mr: <name>`) that flows into cloud billing. Controller matches tag in OpenCost billing data back to the MR.
-2. **Resource ID**: Use `status.atProvider` fields (ARN, resource ID) to match against billing data. More reliable but requires provider-specific parsing.
-3. **Static pricing lookup** (fallback): Use cloud pricing APIs to estimate from MR spec without correlating to billing. Works for pre-deploy and when billing correlation fails.
+**Phase A1 (interactive):** Claude Code skill + Go fetch code. Human reviews output in real-time.
+**Phase A2 (automated):** Convert to standalone executable agent for GitHub Actions. Triggered on provider releases, generates PRs with mapping updates for human review.
 
 ## Open Questions
 
-- Should the controller require OpenCost, or should it also work standalone using cloud pricing APIs directly?
+- ~~Should the controller require OpenCost?~~ **Decided**: Start with static pricing (AWS Pricing API). OpenCost is optional for actual costs in Milestone 4.
 - What refresh interval for cost data balances accuracy vs. API load?
 - Should the kubectl plugin support output formats beyond table (JSON, YAML)?
 - How to handle multi-region or multi-account setups where billing data is split?
@@ -116,10 +262,11 @@ For linking a Crossplane MR to its cloud billing line item:
 
 ## Milestones
 
-- [ ] Milestone 1: Discovery & design — finalize mapping format, investigate OpenCost Cloud Costs API and cloud pricing APIs, resolve open questions
-- [ ] Milestone 2: Controller MVP — watch MRs, static pricing lookup for top 10 AWS resources, write annotations
+- [x] Milestone 1a: CRD fetch & mapping schema — Go code to fetch CRDs from GitHub, parse field paths, write entries into `mappings/resources.yaml` with empty billing sections. CRD field data stored separately in `mappings/crds/`. Config-driven provider discovery via `config/providers.yaml`.
+- [ ] Milestone 1b: AI mapping skill — Claude Code skill that reads `mappings/resources.yaml`, finds unmapped entries, infers billing mappings from CRD fields, fills in `cloud`/`correlation`/`pricing` sections. Generate initial 20 AWS resource mappings.
+- [ ] Milestone 2: Controller MVP — watch MRs, use mapping file for static pricing lookup via AWS Pricing API, write cost annotations
 - [ ] Milestone 3: kubectl plugin — `kubectl cost get` with cost column from annotations
-- [ ] Milestone 4: OpenCost integration — actual cost correlation via tags/resource IDs
-- [ ] Milestone 5: Azure and GCP mappings — extend to top resources on other clouds
-- [ ] Milestone 6: AI mapping pipeline — GitHub Action for automated mapping updates on provider releases
+- [ ] Milestone 4: OpenCost integration — actual cost correlation via ARN matching against OpenCost `providerID`
+- [ ] Milestone 5: Azure & GCP mappings — extend AI skill and generate mappings for top resources on other clouds
+- [ ] Milestone 6: Automate AI pipeline — convert proven skill/prompt into standalone executable agent + GitHub Action for automated mapping updates on provider releases
 - [ ] Milestone 7: Documentation and first release

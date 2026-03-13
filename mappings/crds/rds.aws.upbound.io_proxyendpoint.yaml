@@ -1,0 +1,24 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: ProxyEndpoint
+    version: v1beta1
+specFields:
+    - spec.forProvider.dbProxyName
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.targetRole
+    - spec.forProvider.vpcSecurityGroupIds
+    - spec.forProvider.vpcSubnetIds
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.dbProxyName
+    - status.atProvider.endpoint
+    - status.atProvider.id
+    - status.atProvider.isDefault
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.targetRole
+    - status.atProvider.vpcId
+    - status.atProvider.vpcSecurityGroupIds
+    - status.atProvider.vpcSubnetIds

@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: DBInstanceAutomatedBackupsReplication
+    version: v1beta1
+specFields:
+    - spec.forProvider.kmsKeyId
+    - spec.forProvider.preSignedUrl
+    - spec.forProvider.region
+    - spec.forProvider.retentionPeriod
+    - spec.forProvider.sourceDbInstanceArn
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.kmsKeyId
+    - status.atProvider.preSignedUrl
+    - status.atProvider.region
+    - status.atProvider.retentionPeriod
+    - status.atProvider.sourceDbInstanceArn

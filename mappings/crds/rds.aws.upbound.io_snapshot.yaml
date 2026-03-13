@@ -1,0 +1,33 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: Snapshot
+    version: v1beta1
+specFields:
+    - spec.forProvider.dbInstanceIdentifier
+    - spec.forProvider.region
+    - spec.forProvider.sharedAccounts
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.allocatedStorage
+    - status.atProvider.availabilityZone
+    - status.atProvider.dbInstanceIdentifier
+    - status.atProvider.dbSnapshotArn
+    - status.atProvider.encrypted
+    - status.atProvider.engine
+    - status.atProvider.engineVersion
+    - status.atProvider.id
+    - status.atProvider.iops
+    - status.atProvider.kmsKeyId
+    - status.atProvider.licenseModel
+    - status.atProvider.optionGroupName
+    - status.atProvider.port
+    - status.atProvider.region
+    - status.atProvider.sharedAccounts
+    - status.atProvider.snapshotType
+    - status.atProvider.sourceDbSnapshotIdentifier
+    - status.atProvider.sourceRegion
+    - status.atProvider.status
+    - status.atProvider.storageType
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

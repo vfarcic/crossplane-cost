@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: InstanceState
+    version: v1beta1
+specFields:
+    - spec.forProvider.identifier
+    - spec.forProvider.region
+    - spec.forProvider.state
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.identifier
+    - status.atProvider.region
+    - status.atProvider.state

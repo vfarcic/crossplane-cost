@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: rds.aws.upbound.io
+    kind: OptionGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.engineName
+    - spec.forProvider.majorEngineVersion
+    - spec.forProvider.option
+    - spec.forProvider.optionGroupDescription
+    - spec.forProvider.region
+    - spec.forProvider.skipDestroy
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.engineName
+    - status.atProvider.id
+    - status.atProvider.majorEngineVersion
+    - status.atProvider.option
+    - status.atProvider.optionGroupDescription
+    - status.atProvider.region
+    - status.atProvider.skipDestroy
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
