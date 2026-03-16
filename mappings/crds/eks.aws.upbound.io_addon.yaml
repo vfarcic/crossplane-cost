@@ -1,0 +1,33 @@
+crossplane:
+    apiGroup: eks.aws.upbound.io
+    kind: Addon
+    version: v1beta1
+specFields:
+    - spec.forProvider.addonName
+    - spec.forProvider.addonVersion
+    - spec.forProvider.clusterName
+    - spec.forProvider.configurationValues
+    - spec.forProvider.podIdentityAssociation
+    - spec.forProvider.preserve
+    - spec.forProvider.region
+    - spec.forProvider.resolveConflictsOnCreate
+    - spec.forProvider.resolveConflictsOnUpdate
+    - spec.forProvider.serviceAccountRoleArn
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.addonName
+    - status.atProvider.addonVersion
+    - status.atProvider.arn
+    - status.atProvider.clusterName
+    - status.atProvider.configurationValues
+    - status.atProvider.createdAt
+    - status.atProvider.id
+    - status.atProvider.modifiedAt
+    - status.atProvider.podIdentityAssociation
+    - status.atProvider.preserve
+    - status.atProvider.region
+    - status.atProvider.resolveConflictsOnCreate
+    - status.atProvider.resolveConflictsOnUpdate
+    - status.atProvider.serviceAccountRoleArn
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

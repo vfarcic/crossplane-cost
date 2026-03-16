@@ -1,0 +1,11 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: AvailabilityZoneGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.optInStatus
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.optInStatus
+    - status.atProvider.region

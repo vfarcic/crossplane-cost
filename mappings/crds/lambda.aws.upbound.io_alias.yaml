@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: Alias
+    version: v1beta2
+specFields:
+    - spec.forProvider.description
+    - spec.forProvider.functionName
+    - spec.forProvider.functionVersion
+    - spec.forProvider.region
+    - spec.forProvider.routingConfig.additionalVersionWeights
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.functionName
+    - status.atProvider.functionVersion
+    - status.atProvider.id
+    - status.atProvider.invokeArn
+    - status.atProvider.region
+    - status.atProvider.routingConfig.additionalVersionWeights

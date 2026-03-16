@@ -1,0 +1,16 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayPolicyTable
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.transitGatewayId
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.state
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.transitGatewayId

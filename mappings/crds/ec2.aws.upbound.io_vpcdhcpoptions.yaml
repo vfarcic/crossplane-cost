@@ -1,0 +1,26 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCDHCPOptions
+    version: v1beta1
+specFields:
+    - spec.forProvider.domainName
+    - spec.forProvider.domainNameServers
+    - spec.forProvider.ipv6AddressPreferredLeaseTime
+    - spec.forProvider.netbiosNameServers
+    - spec.forProvider.netbiosNodeType
+    - spec.forProvider.ntpServers
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.domainName
+    - status.atProvider.domainNameServers
+    - status.atProvider.id
+    - status.atProvider.ipv6AddressPreferredLeaseTime
+    - status.atProvider.netbiosNameServers
+    - status.atProvider.netbiosNodeType
+    - status.atProvider.ntpServers
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

@@ -1,0 +1,27 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketAnalyticsConfiguration
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.filter.prefix
+    - spec.forProvider.filter.tags
+    - spec.forProvider.name
+    - spec.forProvider.region
+    - spec.forProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.bucketAccountId
+    - spec.forProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.bucketArn
+    - spec.forProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.format
+    - spec.forProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.prefix
+    - spec.forProvider.storageClassAnalysis.dataExport.outputSchemaVersion
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.filter.prefix
+    - status.atProvider.filter.tags
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.region
+    - status.atProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.bucketAccountId
+    - status.atProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.bucketArn
+    - status.atProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.format
+    - status.atProvider.storageClassAnalysis.dataExport.destination.s3BucketDestination.prefix
+    - status.atProvider.storageClassAnalysis.dataExport.outputSchemaVersion

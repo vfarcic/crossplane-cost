@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: InstanceState
+    version: v1beta1
+specFields:
+    - spec.forProvider.force
+    - spec.forProvider.instanceId
+    - spec.forProvider.region
+    - spec.forProvider.state
+statusFields:
+    - status.atProvider.force
+    - status.atProvider.id
+    - status.atProvider.instanceId
+    - status.atProvider.region
+    - status.atProvider.state

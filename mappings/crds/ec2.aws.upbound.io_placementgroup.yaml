@@ -1,0 +1,20 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: PlacementGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.partitionCount
+    - spec.forProvider.region
+    - spec.forProvider.spreadLevel
+    - spec.forProvider.strategy
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.id
+    - status.atProvider.partitionCount
+    - status.atProvider.placementGroupId
+    - status.atProvider.region
+    - status.atProvider.spreadLevel
+    - status.atProvider.strategy
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

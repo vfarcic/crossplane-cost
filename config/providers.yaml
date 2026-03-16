@@ -2,14 +2,14 @@
   domain: aws.upbound.io
   families:
     - rds
-    # - s3
-    # - ec2
-    # - eks
-    # - elbv2
-    # - lambda
-    # - dynamodb
-    # - elasticache
-    # - cloudfront
-    # - sqs
-    # - sns
-    # - route53
+    - s3
+    - ec2
+    - eks
+    - elbv2
+    - lambda
+    - dynamodb
+    - elasticache
+    - cloudfront
+    - sqs
+    - sns
+    - route53

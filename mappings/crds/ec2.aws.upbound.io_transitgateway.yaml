@@ -1,0 +1,38 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGateway
+    version: v1beta1
+specFields:
+    - spec.forProvider.amazonSideAsn
+    - spec.forProvider.autoAcceptSharedAttachments
+    - spec.forProvider.defaultRouteTableAssociation
+    - spec.forProvider.defaultRouteTablePropagation
+    - spec.forProvider.description
+    - spec.forProvider.dnsSupport
+    - spec.forProvider.encryptionSupport
+    - spec.forProvider.multicastSupport
+    - spec.forProvider.region
+    - spec.forProvider.securityGroupReferencingSupport
+    - spec.forProvider.tags
+    - spec.forProvider.transitGatewayCidrBlocks
+    - spec.forProvider.vpnEcmpSupport
+statusFields:
+    - status.atProvider.amazonSideAsn
+    - status.atProvider.arn
+    - status.atProvider.associationDefaultRouteTableId
+    - status.atProvider.autoAcceptSharedAttachments
+    - status.atProvider.defaultRouteTableAssociation
+    - status.atProvider.defaultRouteTablePropagation
+    - status.atProvider.description
+    - status.atProvider.dnsSupport
+    - status.atProvider.encryptionSupport
+    - status.atProvider.id
+    - status.atProvider.multicastSupport
+    - status.atProvider.ownerId
+    - status.atProvider.propagationDefaultRouteTableId
+    - status.atProvider.region
+    - status.atProvider.securityGroupReferencingSupport
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.transitGatewayCidrBlocks
+    - status.atProvider.vpnEcmpSupport

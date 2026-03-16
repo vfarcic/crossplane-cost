@@ -1,0 +1,33 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCEndpointService
+    version: v1beta1
+specFields:
+    - spec.forProvider.acceptanceRequired
+    - spec.forProvider.gatewayLoadBalancerArns
+    - spec.forProvider.networkLoadBalancerArns
+    - spec.forProvider.privateDnsName
+    - spec.forProvider.region
+    - spec.forProvider.supportedIpAddressTypes
+    - spec.forProvider.supportedRegions
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.acceptanceRequired
+    - status.atProvider.allowedPrincipals
+    - status.atProvider.arn
+    - status.atProvider.availabilityZones
+    - status.atProvider.baseEndpointDnsNames
+    - status.atProvider.gatewayLoadBalancerArns
+    - status.atProvider.id
+    - status.atProvider.managesVpcEndpoints
+    - status.atProvider.networkLoadBalancerArns
+    - status.atProvider.privateDnsName
+    - status.atProvider.privateDnsNameConfiguration
+    - status.atProvider.region
+    - status.atProvider.serviceName
+    - status.atProvider.serviceType
+    - status.atProvider.state
+    - status.atProvider.supportedIpAddressTypes
+    - status.atProvider.supportedRegions
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

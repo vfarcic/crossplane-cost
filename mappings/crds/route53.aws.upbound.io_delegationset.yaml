@@ -1,0 +1,11 @@
+crossplane:
+    apiGroup: route53.aws.upbound.io
+    kind: DelegationSet
+    version: v1beta1
+specFields:
+    - spec.forProvider.referenceName
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.id
+    - status.atProvider.nameServers
+    - status.atProvider.referenceName

@@ -1,0 +1,20 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCIpamPoolCidr
+    version: v1beta2
+specFields:
+    - spec.forProvider.cidr
+    - spec.forProvider.cidrAuthorizationContext.message
+    - spec.forProvider.cidrAuthorizationContext.signature
+    - spec.forProvider.ipamPoolId
+    - spec.forProvider.netmaskLength
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.cidr
+    - status.atProvider.cidrAuthorizationContext.message
+    - status.atProvider.cidrAuthorizationContext.signature
+    - status.atProvider.id
+    - status.atProvider.ipamPoolCidrId
+    - status.atProvider.ipamPoolId
+    - status.atProvider.netmaskLength
+    - status.atProvider.region

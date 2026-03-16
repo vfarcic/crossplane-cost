@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketNotification
+    version: v1beta1
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.eventbridge
+    - spec.forProvider.lambdaFunction
+    - spec.forProvider.queue
+    - spec.forProvider.region
+    - spec.forProvider.topic
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.eventbridge
+    - status.atProvider.id
+    - status.atProvider.lambdaFunction
+    - status.atProvider.queue
+    - status.atProvider.region
+    - status.atProvider.topic

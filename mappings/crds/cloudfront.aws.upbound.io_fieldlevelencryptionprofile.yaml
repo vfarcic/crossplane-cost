@@ -1,0 +1,16 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: FieldLevelEncryptionProfile
+    version: v1beta2
+specFields:
+    - spec.forProvider.comment
+    - spec.forProvider.encryptionEntities.items
+    - spec.forProvider.name
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.callerReference
+    - status.atProvider.comment
+    - status.atProvider.encryptionEntities.items
+    - status.atProvider.etag
+    - status.atProvider.id
+    - status.atProvider.name

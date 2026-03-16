@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: OriginAccessControl
+    version: v1beta1
+specFields:
+    - spec.forProvider.description
+    - spec.forProvider.name
+    - spec.forProvider.originAccessControlOriginType
+    - spec.forProvider.signingBehavior
+    - spec.forProvider.signingProtocol
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.etag
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.originAccessControlOriginType
+    - status.atProvider.signingBehavior
+    - status.atProvider.signingProtocol

@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: dynamodb.aws.upbound.io
+    kind: KinesisStreamingDestination
+    version: v1beta1
+specFields:
+    - spec.forProvider.approximateCreationDateTimePrecision
+    - spec.forProvider.region
+    - spec.forProvider.streamArn
+    - spec.forProvider.tableName
+statusFields:
+    - status.atProvider.approximateCreationDateTimePrecision
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.streamArn
+    - status.atProvider.tableName

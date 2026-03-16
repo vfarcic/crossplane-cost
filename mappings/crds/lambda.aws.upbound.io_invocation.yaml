@@ -1,0 +1,24 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: Invocation
+    version: v1beta1
+specFields:
+    - spec.forProvider.functionName
+    - spec.forProvider.input
+    - spec.forProvider.lifecycleScope
+    - spec.forProvider.qualifier
+    - spec.forProvider.region
+    - spec.forProvider.tenantId
+    - spec.forProvider.terraformKey
+    - spec.forProvider.triggers
+statusFields:
+    - status.atProvider.functionName
+    - status.atProvider.id
+    - status.atProvider.input
+    - status.atProvider.lifecycleScope
+    - status.atProvider.qualifier
+    - status.atProvider.region
+    - status.atProvider.result
+    - status.atProvider.tenantId
+    - status.atProvider.terraformKey
+    - status.atProvider.triggers

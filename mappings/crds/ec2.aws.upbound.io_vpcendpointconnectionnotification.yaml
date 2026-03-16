@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCEndpointConnectionNotification
+    version: v1beta1
+specFields:
+    - spec.forProvider.connectionEvents
+    - spec.forProvider.connectionNotificationArn
+    - spec.forProvider.region
+    - spec.forProvider.vpcEndpointId
+    - spec.forProvider.vpcEndpointServiceId
+statusFields:
+    - status.atProvider.connectionEvents
+    - status.atProvider.connectionNotificationArn
+    - status.atProvider.id
+    - status.atProvider.notificationType
+    - status.atProvider.region
+    - status.atProvider.state
+    - status.atProvider.vpcEndpointId
+    - status.atProvider.vpcEndpointServiceId

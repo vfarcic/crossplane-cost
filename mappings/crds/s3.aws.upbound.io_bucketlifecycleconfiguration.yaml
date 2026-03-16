@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketLifecycleConfiguration
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.region
+    - spec.forProvider.rule
+    - spec.forProvider.transitionDefaultMinimumObjectSize
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.rule
+    - status.atProvider.transitionDefaultMinimumObjectSize

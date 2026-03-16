@@ -1,0 +1,31 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: NetworkACLRule
+    version: v1beta1
+specFields:
+    - spec.forProvider.cidrBlock
+    - spec.forProvider.egress
+    - spec.forProvider.fromPort
+    - spec.forProvider.icmpCode
+    - spec.forProvider.icmpType
+    - spec.forProvider.ipv6CidrBlock
+    - spec.forProvider.networkAclId
+    - spec.forProvider.protocol
+    - spec.forProvider.region
+    - spec.forProvider.ruleAction
+    - spec.forProvider.ruleNumber
+    - spec.forProvider.toPort
+statusFields:
+    - status.atProvider.cidrBlock
+    - status.atProvider.egress
+    - status.atProvider.fromPort
+    - status.atProvider.icmpCode
+    - status.atProvider.icmpType
+    - status.atProvider.id
+    - status.atProvider.ipv6CidrBlock
+    - status.atProvider.networkAclId
+    - status.atProvider.protocol
+    - status.atProvider.region
+    - status.atProvider.ruleAction
+    - status.atProvider.ruleNumber
+    - status.atProvider.toPort

@@ -1,0 +1,24 @@
+crossplane:
+    apiGroup: elasticache.aws.upbound.io
+    kind: User
+    version: v1beta2
+specFields:
+    - spec.forProvider.accessString
+    - spec.forProvider.authenticationMode.type
+    - spec.forProvider.engine
+    - spec.forProvider.noPasswordRequired
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.userName
+statusFields:
+    - status.atProvider.accessString
+    - status.atProvider.arn
+    - status.atProvider.authenticationMode.passwordCount
+    - status.atProvider.authenticationMode.type
+    - status.atProvider.engine
+    - status.atProvider.id
+    - status.atProvider.noPasswordRequired
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.userName

@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPNConnectionRoute
+    version: v1beta1
+specFields:
+    - spec.forProvider.destinationCidrBlock
+    - spec.forProvider.region
+    - spec.forProvider.vpnConnectionId
+statusFields:
+    - status.atProvider.destinationCidrBlock
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.vpnConnectionId

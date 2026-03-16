@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPNGatewayRoutePropagation
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.routeTableId
+    - spec.forProvider.vpnGatewayId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.routeTableId
+    - status.atProvider.vpnGatewayId

@@ -1,0 +1,25 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: CustomerGateway
+    version: v1beta1
+specFields:
+    - spec.forProvider.bgpAsn
+    - spec.forProvider.bgpAsnExtended
+    - spec.forProvider.certificateArn
+    - spec.forProvider.deviceName
+    - spec.forProvider.ipAddress
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.type
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.bgpAsn
+    - status.atProvider.bgpAsnExtended
+    - status.atProvider.certificateArn
+    - status.atProvider.deviceName
+    - status.atProvider.id
+    - status.atProvider.ipAddress
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.type

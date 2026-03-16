@@ -1,0 +1,18 @@
+crossplane:
+    apiGroup: elasticache.aws.upbound.io
+    kind: SubnetGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.description
+    - spec.forProvider.region
+    - spec.forProvider.subnetIds
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.subnetIds
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

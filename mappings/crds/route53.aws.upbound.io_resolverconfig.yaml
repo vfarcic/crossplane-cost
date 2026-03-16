@@ -1,0 +1,14 @@
+crossplane:
+    apiGroup: route53.aws.upbound.io
+    kind: ResolverConfig
+    version: v1beta1
+specFields:
+    - spec.forProvider.autodefinedReverseFlag
+    - spec.forProvider.region
+    - spec.forProvider.resourceId
+statusFields:
+    - status.atProvider.autodefinedReverseFlag
+    - status.atProvider.id
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.resourceId

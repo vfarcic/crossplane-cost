@@ -1,0 +1,24 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: DefaultSecurityGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.egress
+    - spec.forProvider.ingress
+    - spec.forProvider.region
+    - spec.forProvider.revokeRulesOnDelete
+    - spec.forProvider.tags
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.egress
+    - status.atProvider.id
+    - status.atProvider.ingress
+    - status.atProvider.name
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.revokeRulesOnDelete
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

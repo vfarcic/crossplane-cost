@@ -1,0 +1,34 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TrafficMirrorFilterRule
+    version: v1beta2
+specFields:
+    - spec.forProvider.description
+    - spec.forProvider.destinationCidrBlock
+    - spec.forProvider.destinationPortRange.fromPort
+    - spec.forProvider.destinationPortRange.toPort
+    - spec.forProvider.protocol
+    - spec.forProvider.region
+    - spec.forProvider.ruleAction
+    - spec.forProvider.ruleNumber
+    - spec.forProvider.sourceCidrBlock
+    - spec.forProvider.sourcePortRange.fromPort
+    - spec.forProvider.sourcePortRange.toPort
+    - spec.forProvider.trafficDirection
+    - spec.forProvider.trafficMirrorFilterId
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.destinationCidrBlock
+    - status.atProvider.destinationPortRange.fromPort
+    - status.atProvider.destinationPortRange.toPort
+    - status.atProvider.id
+    - status.atProvider.protocol
+    - status.atProvider.region
+    - status.atProvider.ruleAction
+    - status.atProvider.ruleNumber
+    - status.atProvider.sourceCidrBlock
+    - status.atProvider.sourcePortRange.fromPort
+    - status.atProvider.sourcePortRange.toPort
+    - status.atProvider.trafficDirection
+    - status.atProvider.trafficMirrorFilterId

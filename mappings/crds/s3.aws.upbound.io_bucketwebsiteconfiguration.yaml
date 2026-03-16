@@ -1,0 +1,27 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketWebsiteConfiguration
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.errorDocument.key
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.indexDocument.suffix
+    - spec.forProvider.redirectAllRequestsTo.hostName
+    - spec.forProvider.redirectAllRequestsTo.protocol
+    - spec.forProvider.region
+    - spec.forProvider.routingRule
+    - spec.forProvider.routingRules
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.errorDocument.key
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.indexDocument.suffix
+    - status.atProvider.redirectAllRequestsTo.hostName
+    - status.atProvider.redirectAllRequestsTo.protocol
+    - status.atProvider.region
+    - status.atProvider.routingRule
+    - status.atProvider.routingRules
+    - status.atProvider.websiteDomain
+    - status.atProvider.websiteEndpoint

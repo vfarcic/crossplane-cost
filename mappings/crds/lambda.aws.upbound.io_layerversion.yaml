@@ -1,0 +1,39 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: LayerVersion
+    version: v1beta1
+specFields:
+    - spec.forProvider.compatibleArchitectures
+    - spec.forProvider.compatibleRuntimes
+    - spec.forProvider.description
+    - spec.forProvider.filename
+    - spec.forProvider.layerName
+    - spec.forProvider.licenseInfo
+    - spec.forProvider.region
+    - spec.forProvider.s3Bucket
+    - spec.forProvider.s3Key
+    - spec.forProvider.s3ObjectVersion
+    - spec.forProvider.skipDestroy
+    - spec.forProvider.sourceCodeHash
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.codeSha256
+    - status.atProvider.compatibleArchitectures
+    - status.atProvider.compatibleRuntimes
+    - status.atProvider.createdDate
+    - status.atProvider.description
+    - status.atProvider.filename
+    - status.atProvider.id
+    - status.atProvider.layerArn
+    - status.atProvider.layerName
+    - status.atProvider.licenseInfo
+    - status.atProvider.region
+    - status.atProvider.s3Bucket
+    - status.atProvider.s3Key
+    - status.atProvider.s3ObjectVersion
+    - status.atProvider.signingJobArn
+    - status.atProvider.signingProfileVersionArn
+    - status.atProvider.skipDestroy
+    - status.atProvider.sourceCodeHash
+    - status.atProvider.sourceCodeSize
+    - status.atProvider.version

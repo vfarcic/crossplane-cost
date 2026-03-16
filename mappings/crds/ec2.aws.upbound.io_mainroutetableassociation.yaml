@@ -1,0 +1,14 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: MainRouteTableAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.routeTableId
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.originalRouteTableId
+    - status.atProvider.region
+    - status.atProvider.routeTableId
+    - status.atProvider.vpcId

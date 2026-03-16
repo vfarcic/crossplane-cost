@@ -1,0 +1,30 @@
+crossplane:
+    apiGroup: eks.aws.upbound.io
+    kind: IdentityProviderConfig
+    version: v1beta2
+specFields:
+    - spec.forProvider.clusterName
+    - spec.forProvider.oidc.clientId
+    - spec.forProvider.oidc.groupsClaim
+    - spec.forProvider.oidc.groupsPrefix
+    - spec.forProvider.oidc.issuerUrl
+    - spec.forProvider.oidc.requiredClaims
+    - spec.forProvider.oidc.usernameClaim
+    - spec.forProvider.oidc.usernamePrefix
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.clusterName
+    - status.atProvider.id
+    - status.atProvider.oidc.clientId
+    - status.atProvider.oidc.groupsClaim
+    - status.atProvider.oidc.groupsPrefix
+    - status.atProvider.oidc.issuerUrl
+    - status.atProvider.oidc.requiredClaims
+    - status.atProvider.oidc.usernameClaim
+    - status.atProvider.oidc.usernamePrefix
+    - status.atProvider.region
+    - status.atProvider.status
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

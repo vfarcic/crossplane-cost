@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: dynamodb.aws.upbound.io
+    kind: ContributorInsights
+    version: v1beta1
+specFields:
+    - spec.forProvider.indexName
+    - spec.forProvider.mode
+    - spec.forProvider.region
+    - spec.forProvider.tableName
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.indexName
+    - status.atProvider.mode
+    - status.atProvider.region
+    - status.atProvider.tableName

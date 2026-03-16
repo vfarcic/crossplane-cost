@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketVersioning
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.mfa
+    - spec.forProvider.region
+    - spec.forProvider.versioningConfiguration.mfaDelete
+    - spec.forProvider.versioningConfiguration.status
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.mfa
+    - status.atProvider.region
+    - status.atProvider.versioningConfiguration.mfaDelete
+    - status.atProvider.versioningConfiguration.status

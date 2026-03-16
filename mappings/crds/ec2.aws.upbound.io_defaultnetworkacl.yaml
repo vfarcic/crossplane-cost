@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: DefaultNetworkACL
+    version: v1beta1
+specFields:
+    - spec.forProvider.defaultNetworkAclId
+    - spec.forProvider.egress
+    - spec.forProvider.ingress
+    - spec.forProvider.region
+    - spec.forProvider.subnetIds
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.defaultNetworkAclId
+    - status.atProvider.egress
+    - status.atProvider.id
+    - status.atProvider.ingress
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.subnetIds
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

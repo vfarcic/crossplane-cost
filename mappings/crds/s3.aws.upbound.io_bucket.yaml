@@ -1,0 +1,47 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: Bucket
+    version: v1beta2
+specFields:
+    - spec.forProvider.forceDestroy
+    - spec.forProvider.objectLockEnabled
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.accelerationStatus
+    - status.atProvider.acl
+    - status.atProvider.arn
+    - status.atProvider.bucketDomainName
+    - status.atProvider.bucketRegion
+    - status.atProvider.bucketRegionalDomainName
+    - status.atProvider.corsRule
+    - status.atProvider.forceDestroy
+    - status.atProvider.grant
+    - status.atProvider.hostedZoneId
+    - status.atProvider.id
+    - status.atProvider.lifecycleRule
+    - status.atProvider.logging.targetBucket
+    - status.atProvider.logging.targetPrefix
+    - status.atProvider.objectLockConfiguration.objectLockEnabled
+    - status.atProvider.objectLockConfiguration.rule.defaultRetention.days
+    - status.atProvider.objectLockConfiguration.rule.defaultRetention.mode
+    - status.atProvider.objectLockConfiguration.rule.defaultRetention.years
+    - status.atProvider.objectLockEnabled
+    - status.atProvider.policy
+    - status.atProvider.region
+    - status.atProvider.replicationConfiguration.role
+    - status.atProvider.replicationConfiguration.rules
+    - status.atProvider.requestPayer
+    - status.atProvider.serverSideEncryptionConfiguration.rule.applyServerSideEncryptionByDefault.kmsMasterKeyId
+    - status.atProvider.serverSideEncryptionConfiguration.rule.applyServerSideEncryptionByDefault.sseAlgorithm
+    - status.atProvider.serverSideEncryptionConfiguration.rule.bucketKeyEnabled
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.versioning.enabled
+    - status.atProvider.versioning.mfaDelete
+    - status.atProvider.website.errorDocument
+    - status.atProvider.website.indexDocument
+    - status.atProvider.website.redirectAllRequestsTo
+    - status.atProvider.website.routingRules
+    - status.atProvider.websiteDomain
+    - status.atProvider.websiteEndpoint

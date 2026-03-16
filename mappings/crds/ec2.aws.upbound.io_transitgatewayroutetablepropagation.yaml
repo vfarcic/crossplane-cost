@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayRouteTablePropagation
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.transitGatewayAttachmentId
+    - spec.forProvider.transitGatewayRouteTableId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.resourceId
+    - status.atProvider.resourceType
+    - status.atProvider.transitGatewayAttachmentId
+    - status.atProvider.transitGatewayRouteTableId

@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: route53.aws.upbound.io
+    kind: VPCAssociationAuthorization
+    version: v1beta1
+specFields:
+    - spec.forProvider.vpcId
+    - spec.forProvider.vpcRegion
+    - spec.forProvider.zoneId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.vpcId
+    - status.atProvider.vpcRegion
+    - status.atProvider.zoneId

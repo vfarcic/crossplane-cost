@@ -1,0 +1,35 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketInventory
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.destination.bucket.accountId
+    - spec.forProvider.destination.bucket.bucketArn
+    - spec.forProvider.destination.bucket.encryption.sseKms.keyId
+    - spec.forProvider.destination.bucket.encryption.sseS3
+    - spec.forProvider.destination.bucket.format
+    - spec.forProvider.destination.bucket.prefix
+    - spec.forProvider.enabled
+    - spec.forProvider.filter.prefix
+    - spec.forProvider.includedObjectVersions
+    - spec.forProvider.name
+    - spec.forProvider.optionalFields
+    - spec.forProvider.region
+    - spec.forProvider.schedule.frequency
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.destination.bucket.accountId
+    - status.atProvider.destination.bucket.bucketArn
+    - status.atProvider.destination.bucket.encryption.sseKms.keyId
+    - status.atProvider.destination.bucket.encryption.sseS3
+    - status.atProvider.destination.bucket.format
+    - status.atProvider.destination.bucket.prefix
+    - status.atProvider.enabled
+    - status.atProvider.filter.prefix
+    - status.atProvider.id
+    - status.atProvider.includedObjectVersions
+    - status.atProvider.name
+    - status.atProvider.optionalFields
+    - status.atProvider.region
+    - status.atProvider.schedule.frequency

@@ -1,0 +1,37 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: EBSSnapshotCopy
+    version: v1beta1
+specFields:
+    - spec.forProvider.completionDurationMinutes
+    - spec.forProvider.description
+    - spec.forProvider.encrypted
+    - spec.forProvider.kmsKeyId
+    - spec.forProvider.permanentRestore
+    - spec.forProvider.region
+    - spec.forProvider.sourceRegion
+    - spec.forProvider.sourceSnapshotId
+    - spec.forProvider.storageTier
+    - spec.forProvider.tags
+    - spec.forProvider.temporaryRestoreDays
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.completionDurationMinutes
+    - status.atProvider.dataEncryptionKeyId
+    - status.atProvider.description
+    - status.atProvider.encrypted
+    - status.atProvider.id
+    - status.atProvider.kmsKeyId
+    - status.atProvider.outpostArn
+    - status.atProvider.ownerAlias
+    - status.atProvider.ownerId
+    - status.atProvider.permanentRestore
+    - status.atProvider.region
+    - status.atProvider.sourceRegion
+    - status.atProvider.sourceSnapshotId
+    - status.atProvider.storageTier
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.temporaryRestoreDays
+    - status.atProvider.volumeId
+    - status.atProvider.volumeSize

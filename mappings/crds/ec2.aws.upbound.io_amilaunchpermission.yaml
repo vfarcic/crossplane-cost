@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: AMILaunchPermission
+    version: v1beta1
+specFields:
+    - spec.forProvider.accountId
+    - spec.forProvider.group
+    - spec.forProvider.imageId
+    - spec.forProvider.organizationArn
+    - spec.forProvider.organizationalUnitArn
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.accountId
+    - status.atProvider.group
+    - status.atProvider.id
+    - status.atProvider.imageId
+    - status.atProvider.organizationArn
+    - status.atProvider.organizationalUnitArn
+    - status.atProvider.region

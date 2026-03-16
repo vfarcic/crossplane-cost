@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketLogging
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.region
+    - spec.forProvider.targetBucket
+    - spec.forProvider.targetGrant
+    - spec.forProvider.targetObjectKeyFormat.partitionedPrefix.partitionDateSource
+    - spec.forProvider.targetObjectKeyFormat.simplePrefix
+    - spec.forProvider.targetPrefix
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.targetBucket
+    - status.atProvider.targetGrant
+    - status.atProvider.targetObjectKeyFormat.partitionedPrefix.partitionDateSource
+    - status.atProvider.targetObjectKeyFormat.simplePrefix
+    - status.atProvider.targetPrefix

@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayRoute
+    version: v1beta1
+specFields:
+    - spec.forProvider.blackhole
+    - spec.forProvider.destinationCidrBlock
+    - spec.forProvider.region
+    - spec.forProvider.transitGatewayAttachmentId
+    - spec.forProvider.transitGatewayRouteTableId
+statusFields:
+    - status.atProvider.blackhole
+    - status.atProvider.destinationCidrBlock
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.transitGatewayAttachmentId
+    - status.atProvider.transitGatewayRouteTableId

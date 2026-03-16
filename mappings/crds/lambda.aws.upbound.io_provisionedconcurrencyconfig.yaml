@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: ProvisionedConcurrencyConfig
+    version: v1beta1
+specFields:
+    - spec.forProvider.functionName
+    - spec.forProvider.provisionedConcurrentExecutions
+    - spec.forProvider.qualifier
+    - spec.forProvider.region
+    - spec.forProvider.skipDestroy
+statusFields:
+    - status.atProvider.functionName
+    - status.atProvider.id
+    - status.atProvider.provisionedConcurrentExecutions
+    - status.atProvider.qualifier
+    - status.atProvider.region
+    - status.atProvider.skipDestroy

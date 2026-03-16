@@ -1,0 +1,40 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: NATGateway
+    version: v1beta1
+specFields:
+    - spec.forProvider.allocationId
+    - spec.forProvider.availabilityMode
+    - spec.forProvider.availabilityZoneAddress
+    - spec.forProvider.connectivityType
+    - spec.forProvider.privateIp
+    - spec.forProvider.region
+    - spec.forProvider.secondaryAllocationIds
+    - spec.forProvider.secondaryPrivateIpAddressCount
+    - spec.forProvider.secondaryPrivateIpAddresses
+    - spec.forProvider.subnetId
+    - spec.forProvider.tags
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.allocationId
+    - status.atProvider.associationId
+    - status.atProvider.autoProvisionZones
+    - status.atProvider.autoScalingIps
+    - status.atProvider.availabilityMode
+    - status.atProvider.availabilityZoneAddress
+    - status.atProvider.connectivityType
+    - status.atProvider.id
+    - status.atProvider.networkInterfaceId
+    - status.atProvider.privateIp
+    - status.atProvider.publicIp
+    - status.atProvider.region
+    - status.atProvider.regionalNatGatewayAddress
+    - status.atProvider.regionalNatGatewayAutoMode
+    - status.atProvider.routeTableId
+    - status.atProvider.secondaryAllocationIds
+    - status.atProvider.secondaryPrivateIpAddressCount
+    - status.atProvider.secondaryPrivateIpAddresses
+    - status.atProvider.subnetId
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

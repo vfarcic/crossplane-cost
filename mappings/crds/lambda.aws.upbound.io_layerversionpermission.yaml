@@ -1,0 +1,25 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: LayerVersionPermission
+    version: v1beta1
+specFields:
+    - spec.forProvider.action
+    - spec.forProvider.layerName
+    - spec.forProvider.organizationId
+    - spec.forProvider.principal
+    - spec.forProvider.region
+    - spec.forProvider.skipDestroy
+    - spec.forProvider.statementId
+    - spec.forProvider.versionNumber
+statusFields:
+    - status.atProvider.action
+    - status.atProvider.id
+    - status.atProvider.layerName
+    - status.atProvider.organizationId
+    - status.atProvider.policy
+    - status.atProvider.principal
+    - status.atProvider.region
+    - status.atProvider.revisionId
+    - status.atProvider.skipDestroy
+    - status.atProvider.statementId
+    - status.atProvider.versionNumber

@@ -1,0 +1,26 @@
+crossplane:
+    apiGroup: route53.aws.upbound.io
+    kind: Zone
+    version: v1beta1
+specFields:
+    - spec.forProvider.comment
+    - spec.forProvider.delegationSetId
+    - spec.forProvider.enableAcceleratedRecovery
+    - spec.forProvider.forceDestroy
+    - spec.forProvider.name
+    - spec.forProvider.tags
+    - spec.forProvider.vpc
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.comment
+    - status.atProvider.delegationSetId
+    - status.atProvider.enableAcceleratedRecovery
+    - status.atProvider.forceDestroy
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.nameServers
+    - status.atProvider.primaryNameServer
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpc
+    - status.atProvider.zoneId

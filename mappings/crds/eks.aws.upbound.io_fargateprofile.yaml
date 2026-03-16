@@ -1,0 +1,22 @@
+crossplane:
+    apiGroup: eks.aws.upbound.io
+    kind: FargateProfile
+    version: v1beta1
+specFields:
+    - spec.forProvider.clusterName
+    - spec.forProvider.podExecutionRoleArn
+    - spec.forProvider.region
+    - spec.forProvider.selector
+    - spec.forProvider.subnetIds
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.clusterName
+    - status.atProvider.id
+    - status.atProvider.podExecutionRoleArn
+    - status.atProvider.region
+    - status.atProvider.selector
+    - status.atProvider.status
+    - status.atProvider.subnetIds
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

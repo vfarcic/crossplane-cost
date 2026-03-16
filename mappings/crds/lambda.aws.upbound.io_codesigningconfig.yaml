@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: CodeSigningConfig
+    version: v1beta2
+specFields:
+    - spec.forProvider.allowedPublishers.signingProfileVersionArns
+    - spec.forProvider.description
+    - spec.forProvider.policies.untrustedArtifactOnDeployment
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.allowedPublishers.signingProfileVersionArns
+    - status.atProvider.arn
+    - status.atProvider.configId
+    - status.atProvider.description
+    - status.atProvider.id
+    - status.atProvider.lastModified
+    - status.atProvider.policies.untrustedArtifactOnDeployment
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

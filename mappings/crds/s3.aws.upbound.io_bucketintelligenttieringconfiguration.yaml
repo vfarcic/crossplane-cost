@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketIntelligentTieringConfiguration
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.filter.prefix
+    - spec.forProvider.filter.tags
+    - spec.forProvider.name
+    - spec.forProvider.region
+    - spec.forProvider.status
+    - spec.forProvider.tiering
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.filter.prefix
+    - status.atProvider.filter.tags
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.region
+    - status.atProvider.status
+    - status.atProvider.tiering

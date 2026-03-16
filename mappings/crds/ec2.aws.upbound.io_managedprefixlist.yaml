@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: ManagedPrefixList
+    version: v1beta1
+specFields:
+    - spec.forProvider.addressFamily
+    - spec.forProvider.entry
+    - spec.forProvider.maxEntries
+    - spec.forProvider.name
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.addressFamily
+    - status.atProvider.arn
+    - status.atProvider.entry
+    - status.atProvider.id
+    - status.atProvider.maxEntries
+    - status.atProvider.name
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.version

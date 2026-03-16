@@ -1,0 +1,45 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: DefaultSubnet
+    version: v1beta1
+specFields:
+    - spec.forProvider.assignIpv6AddressOnCreation
+    - spec.forProvider.availabilityZone
+    - spec.forProvider.customerOwnedIpv4Pool
+    - spec.forProvider.enableDns64
+    - spec.forProvider.enableResourceNameDnsARecordOnLaunch
+    - spec.forProvider.enableResourceNameDnsAaaaRecordOnLaunch
+    - spec.forProvider.forceDestroy
+    - spec.forProvider.ipv6CidrBlock
+    - spec.forProvider.ipv6Native
+    - spec.forProvider.mapCustomerOwnedIpOnLaunch
+    - spec.forProvider.mapPublicIpOnLaunch
+    - spec.forProvider.privateDnsHostnameTypeOnLaunch
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.assignIpv6AddressOnCreation
+    - status.atProvider.availabilityZone
+    - status.atProvider.availabilityZoneId
+    - status.atProvider.cidrBlock
+    - status.atProvider.customerOwnedIpv4Pool
+    - status.atProvider.enableDns64
+    - status.atProvider.enableLniAtDeviceIndex
+    - status.atProvider.enableResourceNameDnsARecordOnLaunch
+    - status.atProvider.enableResourceNameDnsAaaaRecordOnLaunch
+    - status.atProvider.existingDefaultSubnet
+    - status.atProvider.forceDestroy
+    - status.atProvider.id
+    - status.atProvider.ipv6CidrBlock
+    - status.atProvider.ipv6CidrBlockAssociationId
+    - status.atProvider.ipv6Native
+    - status.atProvider.mapCustomerOwnedIpOnLaunch
+    - status.atProvider.mapPublicIpOnLaunch
+    - status.atProvider.outpostArn
+    - status.atProvider.ownerId
+    - status.atProvider.privateDnsHostnameTypeOnLaunch
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

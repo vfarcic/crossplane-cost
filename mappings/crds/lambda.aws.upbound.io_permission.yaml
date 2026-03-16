@@ -1,0 +1,33 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: Permission
+    version: v1beta1
+specFields:
+    - spec.forProvider.action
+    - spec.forProvider.eventSourceToken
+    - spec.forProvider.functionName
+    - spec.forProvider.functionUrlAuthType
+    - spec.forProvider.invokedViaFunctionUrl
+    - spec.forProvider.principal
+    - spec.forProvider.principalOrgId
+    - spec.forProvider.qualifier
+    - spec.forProvider.region
+    - spec.forProvider.sourceAccount
+    - spec.forProvider.sourceArn
+    - spec.forProvider.statementId
+    - spec.forProvider.statementIdPrefix
+statusFields:
+    - status.atProvider.action
+    - status.atProvider.eventSourceToken
+    - status.atProvider.functionName
+    - status.atProvider.functionUrlAuthType
+    - status.atProvider.id
+    - status.atProvider.invokedViaFunctionUrl
+    - status.atProvider.principal
+    - status.atProvider.principalOrgId
+    - status.atProvider.qualifier
+    - status.atProvider.region
+    - status.atProvider.sourceAccount
+    - status.atProvider.sourceArn
+    - status.atProvider.statementId
+    - status.atProvider.statementIdPrefix

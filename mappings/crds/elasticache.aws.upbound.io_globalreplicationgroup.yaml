@@ -1,0 +1,35 @@
+crossplane:
+    apiGroup: elasticache.aws.upbound.io
+    kind: GlobalReplicationGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.automaticFailoverEnabled
+    - spec.forProvider.cacheNodeType
+    - spec.forProvider.engine
+    - spec.forProvider.engineVersion
+    - spec.forProvider.globalReplicationGroupDescription
+    - spec.forProvider.globalReplicationGroupIdSuffix
+    - spec.forProvider.numNodeGroups
+    - spec.forProvider.parameterGroupName
+    - spec.forProvider.primaryReplicationGroupId
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.atRestEncryptionEnabled
+    - status.atProvider.authTokenEnabled
+    - status.atProvider.automaticFailoverEnabled
+    - status.atProvider.cacheNodeType
+    - status.atProvider.clusterEnabled
+    - status.atProvider.engine
+    - status.atProvider.engineVersion
+    - status.atProvider.engineVersionActual
+    - status.atProvider.globalNodeGroups
+    - status.atProvider.globalReplicationGroupDescription
+    - status.atProvider.globalReplicationGroupId
+    - status.atProvider.globalReplicationGroupIdSuffix
+    - status.atProvider.id
+    - status.atProvider.numNodeGroups
+    - status.atProvider.parameterGroupName
+    - status.atProvider.primaryReplicationGroupId
+    - status.atProvider.region
+    - status.atProvider.transitEncryptionEnabled

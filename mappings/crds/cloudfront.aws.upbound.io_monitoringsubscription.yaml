@@ -1,0 +1,11 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: MonitoringSubscription
+    version: v1beta2
+specFields:
+    - spec.forProvider.distributionId
+    - spec.forProvider.monitoringSubscription.realtimeMetricsSubscriptionConfig.realtimeMetricsSubscriptionStatus
+statusFields:
+    - status.atProvider.distributionId
+    - status.atProvider.id
+    - status.atProvider.monitoringSubscription.realtimeMetricsSubscriptionConfig.realtimeMetricsSubscriptionStatus

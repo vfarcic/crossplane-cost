@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: dynamodb.aws.upbound.io
+    kind: TableItem
+    version: v1beta1
+specFields:
+    - spec.forProvider.hashKey
+    - spec.forProvider.item
+    - spec.forProvider.rangeKey
+    - spec.forProvider.region
+    - spec.forProvider.tableName
+statusFields:
+    - status.atProvider.hashKey
+    - status.atProvider.id
+    - status.atProvider.item
+    - status.atProvider.rangeKey
+    - status.atProvider.region
+    - status.atProvider.tableName

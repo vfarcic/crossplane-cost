@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCDHCPOptionsAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.dhcpOptionsId
+    - spec.forProvider.region
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.dhcpOptionsId
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.vpcId

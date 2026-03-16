@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCEndpointSecurityGroupAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.replaceDefaultAssociation
+    - spec.forProvider.securityGroupId
+    - spec.forProvider.vpcEndpointId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.replaceDefaultAssociation
+    - status.atProvider.securityGroupId
+    - status.atProvider.vpcEndpointId

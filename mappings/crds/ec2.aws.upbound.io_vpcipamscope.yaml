@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCIpamScope
+    version: v1beta1
+specFields:
+    - spec.forProvider.description
+    - spec.forProvider.ipamId
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.description
+    - status.atProvider.id
+    - status.atProvider.ipamArn
+    - status.atProvider.ipamId
+    - status.atProvider.ipamScopeType
+    - status.atProvider.isDefault
+    - status.atProvider.poolCount
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

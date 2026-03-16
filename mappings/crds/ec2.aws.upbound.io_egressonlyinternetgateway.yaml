@@ -1,0 +1,14 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: EgressOnlyInternetGateway
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

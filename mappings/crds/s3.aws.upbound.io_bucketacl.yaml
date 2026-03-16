@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketACL
+    version: v1beta2
+specFields:
+    - spec.forProvider.accessControlPolicy.grant
+    - spec.forProvider.accessControlPolicy.owner.displayName
+    - spec.forProvider.accessControlPolicy.owner.id
+    - spec.forProvider.acl
+    - spec.forProvider.bucket
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.accessControlPolicy.grant
+    - status.atProvider.accessControlPolicy.owner.displayName
+    - status.atProvider.accessControlPolicy.owner.id
+    - status.atProvider.acl
+    - status.atProvider.bucket
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.region

@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: elasticache.aws.upbound.io
+    kind: UserGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.engine
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.userIds
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.engine
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.userIds

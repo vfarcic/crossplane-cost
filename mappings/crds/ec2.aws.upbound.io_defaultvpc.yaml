@@ -1,0 +1,41 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: DefaultVPC
+    version: v1beta1
+specFields:
+    - spec.forProvider.assignGeneratedIpv6CidrBlock
+    - spec.forProvider.enableDnsHostnames
+    - spec.forProvider.enableDnsSupport
+    - spec.forProvider.enableNetworkAddressUsageMetrics
+    - spec.forProvider.forceDestroy
+    - spec.forProvider.ipv6CidrBlock
+    - spec.forProvider.ipv6CidrBlockNetworkBorderGroup
+    - spec.forProvider.ipv6IpamPoolId
+    - spec.forProvider.ipv6NetmaskLength
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.assignGeneratedIpv6CidrBlock
+    - status.atProvider.cidrBlock
+    - status.atProvider.defaultNetworkAclId
+    - status.atProvider.defaultRouteTableId
+    - status.atProvider.defaultSecurityGroupId
+    - status.atProvider.dhcpOptionsId
+    - status.atProvider.enableDnsHostnames
+    - status.atProvider.enableDnsSupport
+    - status.atProvider.enableNetworkAddressUsageMetrics
+    - status.atProvider.existingDefaultVpc
+    - status.atProvider.forceDestroy
+    - status.atProvider.id
+    - status.atProvider.instanceTenancy
+    - status.atProvider.ipv6AssociationId
+    - status.atProvider.ipv6CidrBlock
+    - status.atProvider.ipv6CidrBlockNetworkBorderGroup
+    - status.atProvider.ipv6IpamPoolId
+    - status.atProvider.ipv6NetmaskLength
+    - status.atProvider.mainRouteTableId
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

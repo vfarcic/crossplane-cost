@@ -1,0 +1,32 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: SecurityGroupIngressRule
+    version: v1beta1
+specFields:
+    - spec.forProvider.cidrIpv4
+    - spec.forProvider.cidrIpv6
+    - spec.forProvider.description
+    - spec.forProvider.fromPort
+    - spec.forProvider.ipProtocol
+    - spec.forProvider.prefixListId
+    - spec.forProvider.referencedSecurityGroupId
+    - spec.forProvider.region
+    - spec.forProvider.securityGroupId
+    - spec.forProvider.tags
+    - spec.forProvider.toPort
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.cidrIpv4
+    - status.atProvider.cidrIpv6
+    - status.atProvider.description
+    - status.atProvider.fromPort
+    - status.atProvider.id
+    - status.atProvider.ipProtocol
+    - status.atProvider.prefixListId
+    - status.atProvider.referencedSecurityGroupId
+    - status.atProvider.region
+    - status.atProvider.securityGroupId
+    - status.atProvider.securityGroupRuleId
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.toPort

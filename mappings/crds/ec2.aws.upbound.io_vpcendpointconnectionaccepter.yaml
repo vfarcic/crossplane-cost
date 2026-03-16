@@ -1,0 +1,14 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCEndpointConnectionAccepter
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.vpcEndpointId
+    - spec.forProvider.vpcEndpointServiceId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.vpcEndpointId
+    - status.atProvider.vpcEndpointServiceId
+    - status.atProvider.vpcEndpointState

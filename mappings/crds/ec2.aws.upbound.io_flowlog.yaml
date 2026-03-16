@@ -1,0 +1,45 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: FlowLog
+    version: v1beta2
+specFields:
+    - spec.forProvider.deliverCrossAccountRole
+    - spec.forProvider.destinationOptions.fileFormat
+    - spec.forProvider.destinationOptions.hiveCompatiblePartitions
+    - spec.forProvider.destinationOptions.perHourPartition
+    - spec.forProvider.eniId
+    - spec.forProvider.iamRoleArn
+    - spec.forProvider.logDestination
+    - spec.forProvider.logDestinationType
+    - spec.forProvider.logFormat
+    - spec.forProvider.maxAggregationInterval
+    - spec.forProvider.region
+    - spec.forProvider.regionalNatGatewayId
+    - spec.forProvider.subnetId
+    - spec.forProvider.tags
+    - spec.forProvider.trafficType
+    - spec.forProvider.transitGatewayAttachmentId
+    - spec.forProvider.transitGatewayId
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.deliverCrossAccountRole
+    - status.atProvider.destinationOptions.fileFormat
+    - status.atProvider.destinationOptions.hiveCompatiblePartitions
+    - status.atProvider.destinationOptions.perHourPartition
+    - status.atProvider.eniId
+    - status.atProvider.iamRoleArn
+    - status.atProvider.id
+    - status.atProvider.logDestination
+    - status.atProvider.logDestinationType
+    - status.atProvider.logFormat
+    - status.atProvider.maxAggregationInterval
+    - status.atProvider.region
+    - status.atProvider.regionalNatGatewayId
+    - status.atProvider.subnetId
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.trafficType
+    - status.atProvider.transitGatewayAttachmentId
+    - status.atProvider.transitGatewayId
+    - status.atProvider.vpcId

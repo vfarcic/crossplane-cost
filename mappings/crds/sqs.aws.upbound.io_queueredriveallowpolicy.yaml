@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: sqs.aws.upbound.io
+    kind: QueueRedriveAllowPolicy
+    version: v1beta1
+specFields:
+    - spec.forProvider.queueUrl
+    - spec.forProvider.redriveAllowPolicy
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.queueUrl
+    - status.atProvider.redriveAllowPolicy
+    - status.atProvider.region

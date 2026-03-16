@@ -1,0 +1,28 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: NetworkInsightsAnalysis
+    version: v1beta1
+specFields:
+    - spec.forProvider.filterInArns
+    - spec.forProvider.networkInsightsPathId
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.waitForCompletion
+statusFields:
+    - status.atProvider.alternatePathHints
+    - status.atProvider.arn
+    - status.atProvider.explanations
+    - status.atProvider.filterInArns
+    - status.atProvider.forwardPathComponents
+    - status.atProvider.id
+    - status.atProvider.networkInsightsPathId
+    - status.atProvider.pathFound
+    - status.atProvider.region
+    - status.atProvider.returnPathComponents
+    - status.atProvider.startDate
+    - status.atProvider.status
+    - status.atProvider.statusMessage
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.waitForCompletion
+    - status.atProvider.warningMessage

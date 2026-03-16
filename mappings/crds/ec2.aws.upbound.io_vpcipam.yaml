@@ -1,0 +1,30 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCIpam
+    version: v1beta1
+specFields:
+    - spec.forProvider.cascade
+    - spec.forProvider.description
+    - spec.forProvider.enablePrivateGua
+    - spec.forProvider.meteredAccount
+    - spec.forProvider.operatingRegions
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.tier
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.cascade
+    - status.atProvider.defaultResourceDiscoveryAssociationId
+    - status.atProvider.defaultResourceDiscoveryId
+    - status.atProvider.description
+    - status.atProvider.enablePrivateGua
+    - status.atProvider.id
+    - status.atProvider.meteredAccount
+    - status.atProvider.operatingRegions
+    - status.atProvider.privateDefaultScopeId
+    - status.atProvider.publicDefaultScopeId
+    - status.atProvider.region
+    - status.atProvider.scopeCount
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.tier

@@ -1,0 +1,20 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: RealtimeLogConfig
+    version: v1beta2
+specFields:
+    - spec.forProvider.endpoint.kinesisStreamConfig.roleArn
+    - spec.forProvider.endpoint.kinesisStreamConfig.streamArn
+    - spec.forProvider.endpoint.streamType
+    - spec.forProvider.fields
+    - spec.forProvider.name
+    - spec.forProvider.samplingRate
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.endpoint.kinesisStreamConfig.roleArn
+    - status.atProvider.endpoint.kinesisStreamConfig.streamArn
+    - status.atProvider.endpoint.streamType
+    - status.atProvider.fields
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.samplingRate

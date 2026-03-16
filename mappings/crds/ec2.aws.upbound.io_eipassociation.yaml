@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: EIPAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.allocationId
+    - spec.forProvider.allowReassociation
+    - spec.forProvider.instanceId
+    - spec.forProvider.networkInterfaceId
+    - spec.forProvider.privateIpAddress
+    - spec.forProvider.publicIp
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.allocationId
+    - status.atProvider.allowReassociation
+    - status.atProvider.id
+    - status.atProvider.instanceId
+    - status.atProvider.networkInterfaceId
+    - status.atProvider.privateIpAddress
+    - status.atProvider.publicIp
+    - status.atProvider.region

@@ -92,6 +92,15 @@ Crossplane users have no visibility into what their managed resources cost. Clou
 - `mappings/resources.yaml` contains only the runtime mapping data: `crossplane`, `cloud`, `correlation`, `pricing`
 - This keeps the mapping file lean for controller consumption and allows the AI skill to load CRD data selectively per resource
 
+### OpenCost Reference Data Scope
+
+- `mappings/opencost-ref.yaml` contains **category mappings** (service→category like `AmazonRDS→Storage`), not a complete inventory of trackable resources
+- OpenCost tracks costs at the billing line item level — it processes whatever shows up in AWS CUR, GCP billing exports, or Azure billing exports. Any service that appears in billing data is trackable, not just the ~26 services in the reference file
+- Services not in the reference file fall into `defaultCategory: Other` — still tracked, just categorized generically
+- The reference file answers "what OpenCost category should this service get?" not "can OpenCost track this resource?"
+- The `cloud.service` field in resource mappings must match the exact billing service code (e.g., `AmazonRDS` from AWS CUR `line_item_product_code`). For services not in the reference file, the AI skill infers the code from its knowledge of cloud billing — the reference file serves as verification, not as the sole source
+- **Open question**: Whether to augment the reference data with a more complete service code list (e.g., from AWS Pricing API) to improve verification coverage beyond the ~14 AWS codes currently parsed from OpenCost
+
 ## Components
 
 ### 1. Kubernetes Controller
@@ -258,6 +267,7 @@ Generates billing mapping entries for Crossplane resources using a two-stage app
 - How to handle multi-region or multi-account setups where billing data is split?
 - Should we support Crossplane Compositions (XRs) in addition to individual MRs?
 - How to handle resources that have complex pricing models (e.g., data transfer, IOPS)?
+- Should we augment `opencost-ref.yaml` with a more complete service code list (e.g., from AWS Pricing API) so the AI skill can verify service codes for all resource types, not just the ~14 currently parsed from OpenCost source?
 - License: Apache 2.0?
 
 ## Milestones

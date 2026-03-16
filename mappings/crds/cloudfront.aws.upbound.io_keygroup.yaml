@@ -1,0 +1,14 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: KeyGroup
+    version: v1beta1
+specFields:
+    - spec.forProvider.comment
+    - spec.forProvider.items
+    - spec.forProvider.name
+statusFields:
+    - status.atProvider.comment
+    - status.atProvider.etag
+    - status.atProvider.id
+    - status.atProvider.items
+    - status.atProvider.name

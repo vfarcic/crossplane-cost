@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: dynamodb.aws.upbound.io
+    kind: TableReplica
+    version: v1beta1
+specFields:
+    - spec.forProvider.deletionProtectionEnabled
+    - spec.forProvider.globalTableArn
+    - spec.forProvider.kmsKeyArn
+    - spec.forProvider.pointInTimeRecovery
+    - spec.forProvider.region
+    - spec.forProvider.tableClassOverride
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.deletionProtectionEnabled
+    - status.atProvider.globalTableArn
+    - status.atProvider.id
+    - status.atProvider.kmsKeyArn
+    - status.atProvider.pointInTimeRecovery
+    - status.atProvider.region
+    - status.atProvider.tableClassOverride
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

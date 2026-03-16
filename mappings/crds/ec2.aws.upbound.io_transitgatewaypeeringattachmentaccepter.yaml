@@ -1,0 +1,18 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayPeeringAttachmentAccepter
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.transitGatewayAttachmentId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.peerAccountId
+    - status.atProvider.peerRegion
+    - status.atProvider.peerTransitGatewayId
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.transitGatewayAttachmentId
+    - status.atProvider.transitGatewayId

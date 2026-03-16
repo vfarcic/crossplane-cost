@@ -1,0 +1,32 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: SecurityGroupRule
+    version: v1beta1
+specFields:
+    - spec.forProvider.cidrBlocks
+    - spec.forProvider.description
+    - spec.forProvider.fromPort
+    - spec.forProvider.ipv6CidrBlocks
+    - spec.forProvider.prefixListIds
+    - spec.forProvider.protocol
+    - spec.forProvider.region
+    - spec.forProvider.securityGroupId
+    - spec.forProvider.self
+    - spec.forProvider.sourceSecurityGroupId
+    - spec.forProvider.toPort
+    - spec.forProvider.type
+statusFields:
+    - status.atProvider.cidrBlocks
+    - status.atProvider.description
+    - status.atProvider.fromPort
+    - status.atProvider.id
+    - status.atProvider.ipv6CidrBlocks
+    - status.atProvider.prefixListIds
+    - status.atProvider.protocol
+    - status.atProvider.region
+    - status.atProvider.securityGroupId
+    - status.atProvider.securityGroupRuleId
+    - status.atProvider.self
+    - status.atProvider.sourceSecurityGroupId
+    - status.atProvider.toPort
+    - status.atProvider.type

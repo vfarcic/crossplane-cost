@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayMulticastGroupMember
+    version: v1beta1
+specFields:
+    - spec.forProvider.groupIpAddress
+    - spec.forProvider.networkInterfaceId
+    - spec.forProvider.region
+    - spec.forProvider.transitGatewayMulticastDomainId
+statusFields:
+    - status.atProvider.groupIpAddress
+    - status.atProvider.id
+    - status.atProvider.networkInterfaceId
+    - status.atProvider.region
+    - status.atProvider.transitGatewayMulticastDomainId

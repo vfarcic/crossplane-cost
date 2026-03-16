@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: elbv2.aws.upbound.io
+    kind: LBListenerRule
+    version: v1beta2
+specFields:
+    - spec.forProvider.action
+    - spec.forProvider.condition
+    - spec.forProvider.listenerArn
+    - spec.forProvider.priority
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.transform
+statusFields:
+    - status.atProvider.action
+    - status.atProvider.arn
+    - status.atProvider.condition
+    - status.atProvider.id
+    - status.atProvider.listenerArn
+    - status.atProvider.priority
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.transform

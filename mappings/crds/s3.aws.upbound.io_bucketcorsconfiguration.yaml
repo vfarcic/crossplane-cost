@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketCorsConfiguration
+    version: v1beta1
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.corsRule
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.corsRule
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.region

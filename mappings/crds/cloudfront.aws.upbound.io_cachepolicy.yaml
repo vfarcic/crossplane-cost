@@ -1,0 +1,35 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: CachePolicy
+    version: v1beta2
+specFields:
+    - spec.forProvider.comment
+    - spec.forProvider.defaultTtl
+    - spec.forProvider.maxTtl
+    - spec.forProvider.minTtl
+    - spec.forProvider.name
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.cookiesConfig.cookieBehavior
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.cookiesConfig.cookies.items
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.enableAcceptEncodingBrotli
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.enableAcceptEncodingGzip
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.headersConfig.headerBehavior
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.headersConfig.headers.items
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.queryStringsConfig.queryStringBehavior
+    - spec.forProvider.parametersInCacheKeyAndForwardedToOrigin.queryStringsConfig.queryStrings.items
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.comment
+    - status.atProvider.defaultTtl
+    - status.atProvider.etag
+    - status.atProvider.id
+    - status.atProvider.maxTtl
+    - status.atProvider.minTtl
+    - status.atProvider.name
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.cookiesConfig.cookieBehavior
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.cookiesConfig.cookies.items
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.enableAcceptEncodingBrotli
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.enableAcceptEncodingGzip
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.headersConfig.headerBehavior
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.headersConfig.headers.items
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.queryStringsConfig.queryStringBehavior
+    - status.atProvider.parametersInCacheKeyAndForwardedToOrigin.queryStringsConfig.queryStrings.items

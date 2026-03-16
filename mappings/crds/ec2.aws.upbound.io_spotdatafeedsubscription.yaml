@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: SpotDatafeedSubscription
+    version: v1beta1
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.prefix
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.id
+    - status.atProvider.prefix
+    - status.atProvider.region

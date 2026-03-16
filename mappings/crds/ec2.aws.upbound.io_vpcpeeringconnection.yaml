@@ -1,0 +1,25 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCPeeringConnection
+    version: v1beta2
+specFields:
+    - spec.forProvider.autoAccept
+    - spec.forProvider.peerOwnerId
+    - spec.forProvider.peerRegion
+    - spec.forProvider.peerVpcId
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.acceptStatus
+    - status.atProvider.accepter.allowRemoteVpcDnsResolution
+    - status.atProvider.autoAccept
+    - status.atProvider.id
+    - status.atProvider.peerOwnerId
+    - status.atProvider.peerRegion
+    - status.atProvider.peerVpcId
+    - status.atProvider.region
+    - status.atProvider.requester.allowRemoteVpcDnsResolution
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

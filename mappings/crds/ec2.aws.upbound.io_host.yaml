@@ -1,0 +1,28 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: Host
+    version: v1beta1
+specFields:
+    - spec.forProvider.assetId
+    - spec.forProvider.autoPlacement
+    - spec.forProvider.availabilityZone
+    - spec.forProvider.hostRecovery
+    - spec.forProvider.instanceFamily
+    - spec.forProvider.instanceType
+    - spec.forProvider.outpostArn
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.assetId
+    - status.atProvider.autoPlacement
+    - status.atProvider.availabilityZone
+    - status.atProvider.hostRecovery
+    - status.atProvider.id
+    - status.atProvider.instanceFamily
+    - status.atProvider.instanceType
+    - status.atProvider.outpostArn
+    - status.atProvider.ownerId
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

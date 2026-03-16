@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketOwnershipControls
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.region
+    - spec.forProvider.rule.objectOwnership
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.rule.objectOwnership

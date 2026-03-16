@@ -1,0 +1,38 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: EBSVolume
+    version: v1beta1
+specFields:
+    - spec.forProvider.availabilityZone
+    - spec.forProvider.encrypted
+    - spec.forProvider.finalSnapshot
+    - spec.forProvider.iops
+    - spec.forProvider.kmsKeyId
+    - spec.forProvider.multiAttachEnabled
+    - spec.forProvider.outpostArn
+    - spec.forProvider.region
+    - spec.forProvider.size
+    - spec.forProvider.snapshotId
+    - spec.forProvider.tags
+    - spec.forProvider.throughput
+    - spec.forProvider.type
+    - spec.forProvider.volumeInitializationRate
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.availabilityZone
+    - status.atProvider.createTime
+    - status.atProvider.encrypted
+    - status.atProvider.finalSnapshot
+    - status.atProvider.id
+    - status.atProvider.iops
+    - status.atProvider.kmsKeyId
+    - status.atProvider.multiAttachEnabled
+    - status.atProvider.outpostArn
+    - status.atProvider.region
+    - status.atProvider.size
+    - status.atProvider.snapshotId
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.throughput
+    - status.atProvider.type
+    - status.atProvider.volumeInitializationRate

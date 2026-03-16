@@ -1,0 +1,41 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: Route
+    version: v1beta2
+specFields:
+    - spec.forProvider.carrierGatewayId
+    - spec.forProvider.coreNetworkArn
+    - spec.forProvider.destinationCidrBlock
+    - spec.forProvider.destinationIpv6CidrBlock
+    - spec.forProvider.destinationPrefixListId
+    - spec.forProvider.egressOnlyGatewayId
+    - spec.forProvider.gatewayId
+    - spec.forProvider.localGatewayId
+    - spec.forProvider.natGatewayId
+    - spec.forProvider.networkInterfaceId
+    - spec.forProvider.region
+    - spec.forProvider.routeTableId
+    - spec.forProvider.transitGatewayId
+    - spec.forProvider.vpcEndpointId
+    - spec.forProvider.vpcPeeringConnectionId
+statusFields:
+    - status.atProvider.carrierGatewayId
+    - status.atProvider.coreNetworkArn
+    - status.atProvider.destinationCidrBlock
+    - status.atProvider.destinationIpv6CidrBlock
+    - status.atProvider.destinationPrefixListId
+    - status.atProvider.egressOnlyGatewayId
+    - status.atProvider.gatewayId
+    - status.atProvider.id
+    - status.atProvider.instanceId
+    - status.atProvider.instanceOwnerId
+    - status.atProvider.localGatewayId
+    - status.atProvider.natGatewayId
+    - status.atProvider.networkInterfaceId
+    - status.atProvider.origin
+    - status.atProvider.region
+    - status.atProvider.routeTableId
+    - status.atProvider.state
+    - status.atProvider.transitGatewayId
+    - status.atProvider.vpcEndpointId
+    - status.atProvider.vpcPeeringConnectionId

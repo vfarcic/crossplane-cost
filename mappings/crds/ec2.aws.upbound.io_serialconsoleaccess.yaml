@@ -1,0 +1,11 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: SerialConsoleAccess
+    version: v1beta1
+specFields:
+    - spec.forProvider.enabled
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.enabled
+    - status.atProvider.id
+    - status.atProvider.region

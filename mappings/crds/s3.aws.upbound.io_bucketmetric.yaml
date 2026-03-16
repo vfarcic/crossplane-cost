@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketMetric
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.filter.accessPoint
+    - spec.forProvider.filter.prefix
+    - spec.forProvider.filter.tags
+    - spec.forProvider.name
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.filter.accessPoint
+    - status.atProvider.filter.prefix
+    - status.atProvider.filter.tags
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.region

@@ -1,0 +1,17 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPCIPv4CidrBlockAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.cidrBlock
+    - spec.forProvider.ipv4IpamPoolId
+    - spec.forProvider.ipv4NetmaskLength
+    - spec.forProvider.region
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.cidrBlock
+    - status.atProvider.id
+    - status.atProvider.ipv4IpamPoolId
+    - status.atProvider.ipv4NetmaskLength
+    - status.atProvider.region
+    - status.atProvider.vpcId

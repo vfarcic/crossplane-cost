@@ -1,0 +1,22 @@
+crossplane:
+    apiGroup: elbv2.aws.upbound.io
+    kind: LBTrustStore
+    version: v1beta1
+specFields:
+    - spec.forProvider.caCertificatesBundleS3Bucket
+    - spec.forProvider.caCertificatesBundleS3Key
+    - spec.forProvider.caCertificatesBundleS3ObjectVersion
+    - spec.forProvider.name
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.arnSuffix
+    - status.atProvider.caCertificatesBundleS3Bucket
+    - status.atProvider.caCertificatesBundleS3Key
+    - status.atProvider.caCertificatesBundleS3ObjectVersion
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

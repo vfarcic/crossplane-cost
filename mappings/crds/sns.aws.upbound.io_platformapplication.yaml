@@ -1,0 +1,30 @@
+crossplane:
+    apiGroup: sns.aws.upbound.io
+    kind: PlatformApplication
+    version: v1beta1
+specFields:
+    - spec.forProvider.applePlatformBundleId
+    - spec.forProvider.applePlatformTeamId
+    - spec.forProvider.eventDeliveryFailureTopicArn
+    - spec.forProvider.eventEndpointCreatedTopicArn
+    - spec.forProvider.eventEndpointDeletedTopicArn
+    - spec.forProvider.eventEndpointUpdatedTopicArn
+    - spec.forProvider.failureFeedbackRoleArn
+    - spec.forProvider.platform
+    - spec.forProvider.region
+    - spec.forProvider.successFeedbackRoleArn
+    - spec.forProvider.successFeedbackSampleRate
+statusFields:
+    - status.atProvider.applePlatformBundleId
+    - status.atProvider.applePlatformTeamId
+    - status.atProvider.arn
+    - status.atProvider.eventDeliveryFailureTopicArn
+    - status.atProvider.eventEndpointCreatedTopicArn
+    - status.atProvider.eventEndpointDeletedTopicArn
+    - status.atProvider.eventEndpointUpdatedTopicArn
+    - status.atProvider.failureFeedbackRoleArn
+    - status.atProvider.id
+    - status.atProvider.platform
+    - status.atProvider.region
+    - status.atProvider.successFeedbackRoleArn
+    - status.atProvider.successFeedbackSampleRate

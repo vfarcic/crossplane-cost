@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: elbv2.aws.upbound.io
+    kind: LBListenerCertificate
+    version: v1beta1
+specFields:
+    - spec.forProvider.certificateArn
+    - spec.forProvider.listenerArn
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.certificateArn
+    - status.atProvider.id
+    - status.atProvider.listenerArn
+    - status.atProvider.region

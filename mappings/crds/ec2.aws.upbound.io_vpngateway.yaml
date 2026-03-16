@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: VPNGateway
+    version: v1beta1
+specFields:
+    - spec.forProvider.amazonSideAsn
+    - spec.forProvider.availabilityZone
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.amazonSideAsn
+    - status.atProvider.arn
+    - status.atProvider.availabilityZone
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

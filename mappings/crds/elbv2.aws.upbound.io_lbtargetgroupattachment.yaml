@@ -1,0 +1,19 @@
+crossplane:
+    apiGroup: elbv2.aws.upbound.io
+    kind: LBTargetGroupAttachment
+    version: v1beta1
+specFields:
+    - spec.forProvider.availabilityZone
+    - spec.forProvider.port
+    - spec.forProvider.quicServerId
+    - spec.forProvider.region
+    - spec.forProvider.targetGroupArn
+    - spec.forProvider.targetId
+statusFields:
+    - status.atProvider.availabilityZone
+    - status.atProvider.id
+    - status.atProvider.port
+    - status.atProvider.quicServerId
+    - status.atProvider.region
+    - status.atProvider.targetGroupArn
+    - status.atProvider.targetId

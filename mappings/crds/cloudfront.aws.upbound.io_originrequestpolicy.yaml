@@ -1,0 +1,23 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: OriginRequestPolicy
+    version: v1beta2
+specFields:
+    - spec.forProvider.comment
+    - spec.forProvider.cookiesConfig.cookieBehavior
+    - spec.forProvider.cookiesConfig.cookies.items
+    - spec.forProvider.headersConfig.headerBehavior
+    - spec.forProvider.headersConfig.headers.items
+    - spec.forProvider.queryStringsConfig.queryStringBehavior
+    - spec.forProvider.queryStringsConfig.queryStrings.items
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.comment
+    - status.atProvider.cookiesConfig.cookieBehavior
+    - status.atProvider.cookiesConfig.cookies.items
+    - status.atProvider.etag
+    - status.atProvider.headersConfig.headerBehavior
+    - status.atProvider.headersConfig.headers.items
+    - status.atProvider.id
+    - status.atProvider.queryStringsConfig.queryStringBehavior
+    - status.atProvider.queryStringsConfig.queryStrings.items

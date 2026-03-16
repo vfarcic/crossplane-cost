@@ -1,0 +1,11 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: EBSDefaultKMSKey
+    version: v1beta1
+specFields:
+    - spec.forProvider.keyArn
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.keyArn
+    - status.atProvider.region

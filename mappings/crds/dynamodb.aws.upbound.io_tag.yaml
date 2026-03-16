@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: dynamodb.aws.upbound.io
+    kind: Tag
+    version: v1beta1
+specFields:
+    - spec.forProvider.key
+    - spec.forProvider.region
+    - spec.forProvider.resourceArn
+    - spec.forProvider.value
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.key
+    - status.atProvider.region
+    - status.atProvider.resourceArn
+    - status.atProvider.value

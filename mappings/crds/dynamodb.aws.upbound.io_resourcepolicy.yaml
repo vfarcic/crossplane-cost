@@ -1,0 +1,16 @@
+crossplane:
+    apiGroup: dynamodb.aws.upbound.io
+    kind: ResourcePolicy
+    version: v1beta1
+specFields:
+    - spec.forProvider.confirmRemoveSelfResourceAccess
+    - spec.forProvider.policy
+    - spec.forProvider.region
+    - spec.forProvider.resourceArn
+statusFields:
+    - status.atProvider.confirmRemoveSelfResourceAccess
+    - status.atProvider.id
+    - status.atProvider.policy
+    - status.atProvider.region
+    - status.atProvider.resourceArn
+    - status.atProvider.revisionId

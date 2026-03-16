@@ -1,0 +1,26 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayVPCAttachmentAccepter
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.transitGatewayAttachmentId
+    - spec.forProvider.transitGatewayDefaultRouteTableAssociation
+    - spec.forProvider.transitGatewayDefaultRouteTablePropagation
+statusFields:
+    - status.atProvider.applianceModeSupport
+    - status.atProvider.dnsSupport
+    - status.atProvider.id
+    - status.atProvider.ipv6Support
+    - status.atProvider.region
+    - status.atProvider.securityGroupReferencingSupport
+    - status.atProvider.subnetIds
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.transitGatewayAttachmentId
+    - status.atProvider.transitGatewayDefaultRouteTableAssociation
+    - status.atProvider.transitGatewayDefaultRouteTablePropagation
+    - status.atProvider.transitGatewayId
+    - status.atProvider.vpcId
+    - status.atProvider.vpcOwnerId

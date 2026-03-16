@@ -1,0 +1,38 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: CapacityReservation
+    version: v1beta1
+specFields:
+    - spec.forProvider.availabilityZone
+    - spec.forProvider.ebsOptimized
+    - spec.forProvider.endDate
+    - spec.forProvider.endDateType
+    - spec.forProvider.ephemeralStorage
+    - spec.forProvider.instanceCount
+    - spec.forProvider.instanceMatchCriteria
+    - spec.forProvider.instancePlatform
+    - spec.forProvider.instanceType
+    - spec.forProvider.outpostArn
+    - spec.forProvider.placementGroupArn
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.tenancy
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.availabilityZone
+    - status.atProvider.ebsOptimized
+    - status.atProvider.endDate
+    - status.atProvider.endDateType
+    - status.atProvider.ephemeralStorage
+    - status.atProvider.id
+    - status.atProvider.instanceCount
+    - status.atProvider.instanceMatchCriteria
+    - status.atProvider.instancePlatform
+    - status.atProvider.instanceType
+    - status.atProvider.outpostArn
+    - status.atProvider.ownerId
+    - status.atProvider.placementGroupArn
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.tenancy

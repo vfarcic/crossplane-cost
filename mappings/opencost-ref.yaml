@@ -1,0 +1,70 @@
+apiVersion: cost.crossplane-cost/v1alpha1
+kind: OpenCostReference
+metadata:
+    source: opencost/opencost
+    generatedAt: "2026-03-16T12:52:50Z"
+providers:
+    - name: AWS
+      domainSuffix: aws.upbound.io
+      serviceMappings:
+        - service: AmazonGuardDuty
+          category: Other
+        - service: AWSELB
+          category: Network
+        - service: AWSGlue
+          category: Network
+        - service: AmazonRoute53
+          category: Network
+        - service: AmazonEC2
+          category: Compute
+        - service: AWSLambda
+          category: Compute
+        - service: AmazonElastiCache
+          category: Compute
+        - service: AmazonEKS
+          category: Management
+        - service: AmazonS3
+          category: Storage
+        - service: AmazonAthena
+          category: Storage
+        - service: AmazonRDS
+          category: Storage
+        - service: AmazonDynamoDB
+          category: Storage
+        - service: AWSSecretsManager
+          category: Storage
+        - service: AmazonFSx
+          category: Storage
+      defaultCategory: Other
+    - name: GCP
+      domainSuffix: gcp.upbound.io
+      serviceMappings:
+        - service: Cloud Storage
+          category: Storage
+        - service: Compute Engine
+          category: Compute
+        - service: Cloud SQL
+          category: Storage
+        - service: BigQuery
+          category: Storage
+        - service: Kubernetes Engine
+          category: Management
+        - service: Pub/Sub
+          category: Network
+      defaultCategory: Other
+    - name: Azure
+      domainSuffix: azure.upbound.io
+      serviceMappings:
+        - service: Virtual Machines
+          category: Compute
+        - service: Virtual Machines Licenses
+          category: Compute
+        - service: Storage
+          category: Storage
+        - service: Load Balancer
+          category: Network
+        - service: Bandwidth
+          category: Network
+        - service: Virtual Network
+          category: Network
+      defaultCategory: Other

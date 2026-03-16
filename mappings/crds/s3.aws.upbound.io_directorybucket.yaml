@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: DirectoryBucket
+    version: v1beta1
+specFields:
+    - spec.forProvider.dataRedundancy
+    - spec.forProvider.forceDestroy
+    - spec.forProvider.location
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.type
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.dataRedundancy
+    - status.atProvider.forceDestroy
+    - status.atProvider.id
+    - status.atProvider.location
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.type

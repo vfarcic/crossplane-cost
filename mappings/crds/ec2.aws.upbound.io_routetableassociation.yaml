@@ -1,0 +1,15 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: RouteTableAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.gatewayId
+    - spec.forProvider.region
+    - spec.forProvider.routeTableId
+    - spec.forProvider.subnetId
+statusFields:
+    - status.atProvider.gatewayId
+    - status.atProvider.id
+    - status.atProvider.region
+    - status.atProvider.routeTableId
+    - status.atProvider.subnetId

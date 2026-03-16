@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketObjectLockConfiguration
+    version: v1beta2
+specFields:
+    - spec.forProvider.bucket
+    - spec.forProvider.expectedBucketOwner
+    - spec.forProvider.objectLockEnabled
+    - spec.forProvider.region
+    - spec.forProvider.rule.defaultRetention.days
+    - spec.forProvider.rule.defaultRetention.mode
+    - spec.forProvider.rule.defaultRetention.years
+statusFields:
+    - status.atProvider.bucket
+    - status.atProvider.expectedBucketOwner
+    - status.atProvider.id
+    - status.atProvider.objectLockEnabled
+    - status.atProvider.region
+    - status.atProvider.rule.defaultRetention.days
+    - status.atProvider.rule.defaultRetention.mode
+    - status.atProvider.rule.defaultRetention.years

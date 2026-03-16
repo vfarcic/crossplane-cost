@@ -1,0 +1,46 @@
+crossplane:
+    apiGroup: sqs.aws.upbound.io
+    kind: Queue
+    version: v1beta1
+specFields:
+    - spec.forProvider.contentBasedDeduplication
+    - spec.forProvider.deduplicationScope
+    - spec.forProvider.delaySeconds
+    - spec.forProvider.fifoQueue
+    - spec.forProvider.fifoThroughputLimit
+    - spec.forProvider.kmsDataKeyReusePeriodSeconds
+    - spec.forProvider.kmsMasterKeyId
+    - spec.forProvider.maxMessageSize
+    - spec.forProvider.messageRetentionSeconds
+    - spec.forProvider.name
+    - spec.forProvider.policy
+    - spec.forProvider.receiveWaitTimeSeconds
+    - spec.forProvider.redriveAllowPolicy
+    - spec.forProvider.redrivePolicy
+    - spec.forProvider.region
+    - spec.forProvider.sqsManagedSseEnabled
+    - spec.forProvider.tags
+    - spec.forProvider.visibilityTimeoutSeconds
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.contentBasedDeduplication
+    - status.atProvider.deduplicationScope
+    - status.atProvider.delaySeconds
+    - status.atProvider.fifoQueue
+    - status.atProvider.fifoThroughputLimit
+    - status.atProvider.id
+    - status.atProvider.kmsDataKeyReusePeriodSeconds
+    - status.atProvider.kmsMasterKeyId
+    - status.atProvider.maxMessageSize
+    - status.atProvider.messageRetentionSeconds
+    - status.atProvider.name
+    - status.atProvider.policy
+    - status.atProvider.receiveWaitTimeSeconds
+    - status.atProvider.redriveAllowPolicy
+    - status.atProvider.redrivePolicy
+    - status.atProvider.region
+    - status.atProvider.sqsManagedSseEnabled
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.url
+    - status.atProvider.visibilityTimeoutSeconds

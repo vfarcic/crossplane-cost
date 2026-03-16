@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: s3.aws.upbound.io
+    kind: BucketPublicAccessBlock
+    version: v1beta1
+specFields:
+    - spec.forProvider.blockPublicAcls
+    - spec.forProvider.blockPublicPolicy
+    - spec.forProvider.bucket
+    - spec.forProvider.ignorePublicAcls
+    - spec.forProvider.region
+    - spec.forProvider.restrictPublicBuckets
+    - spec.forProvider.skipDestroy
+statusFields:
+    - status.atProvider.blockPublicAcls
+    - status.atProvider.blockPublicPolicy
+    - status.atProvider.bucket
+    - status.atProvider.id
+    - status.atProvider.ignorePublicAcls
+    - status.atProvider.region
+    - status.atProvider.restrictPublicBuckets
+    - status.atProvider.skipDestroy

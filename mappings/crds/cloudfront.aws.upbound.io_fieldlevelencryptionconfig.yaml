@@ -1,0 +1,20 @@
+crossplane:
+    apiGroup: cloudfront.aws.upbound.io
+    kind: FieldLevelEncryptionConfig
+    version: v1beta2
+specFields:
+    - spec.forProvider.comment
+    - spec.forProvider.contentTypeProfileConfig.contentTypeProfiles.items
+    - spec.forProvider.contentTypeProfileConfig.forwardWhenContentTypeIsUnknown
+    - spec.forProvider.queryArgProfileConfig.forwardWhenQueryArgProfileIsUnknown
+    - spec.forProvider.queryArgProfileConfig.queryArgProfiles.items
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.callerReference
+    - status.atProvider.comment
+    - status.atProvider.contentTypeProfileConfig.contentTypeProfiles.items
+    - status.atProvider.contentTypeProfileConfig.forwardWhenContentTypeIsUnknown
+    - status.atProvider.etag
+    - status.atProvider.id
+    - status.atProvider.queryArgProfileConfig.forwardWhenQueryArgProfileIsUnknown
+    - status.atProvider.queryArgProfileConfig.queryArgProfiles.items

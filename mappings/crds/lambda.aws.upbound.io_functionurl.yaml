@@ -1,0 +1,32 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: FunctionURL
+    version: v1beta2
+specFields:
+    - spec.forProvider.authorizationType
+    - spec.forProvider.cors.allowCredentials
+    - spec.forProvider.cors.allowHeaders
+    - spec.forProvider.cors.allowMethods
+    - spec.forProvider.cors.allowOrigins
+    - spec.forProvider.cors.exposeHeaders
+    - spec.forProvider.cors.maxAge
+    - spec.forProvider.functionName
+    - spec.forProvider.invokeMode
+    - spec.forProvider.qualifier
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.authorizationType
+    - status.atProvider.cors.allowCredentials
+    - status.atProvider.cors.allowHeaders
+    - status.atProvider.cors.allowMethods
+    - status.atProvider.cors.allowOrigins
+    - status.atProvider.cors.exposeHeaders
+    - status.atProvider.cors.maxAge
+    - status.atProvider.functionArn
+    - status.atProvider.functionName
+    - status.atProvider.functionUrl
+    - status.atProvider.id
+    - status.atProvider.invokeMode
+    - status.atProvider.qualifier
+    - status.atProvider.region
+    - status.atProvider.urlId

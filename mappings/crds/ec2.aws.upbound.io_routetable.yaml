@@ -1,0 +1,18 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: RouteTable
+    version: v1beta1
+specFields:
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.vpcId
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.id
+    - status.atProvider.ownerId
+    - status.atProvider.propagatingVgws
+    - status.atProvider.region
+    - status.atProvider.route
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.vpcId

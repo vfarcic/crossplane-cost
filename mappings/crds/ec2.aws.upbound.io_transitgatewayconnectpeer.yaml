@@ -1,0 +1,25 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: TransitGatewayConnectPeer
+    version: v1beta1
+specFields:
+    - spec.forProvider.bgpAsn
+    - spec.forProvider.insideCidrBlocks
+    - spec.forProvider.peerAddress
+    - spec.forProvider.region
+    - spec.forProvider.tags
+    - spec.forProvider.transitGatewayAddress
+    - spec.forProvider.transitGatewayAttachmentId
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.bgpAsn
+    - status.atProvider.bgpPeerAddress
+    - status.atProvider.bgpTransitGatewayAddresses
+    - status.atProvider.id
+    - status.atProvider.insideCidrBlocks
+    - status.atProvider.peerAddress
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.transitGatewayAddress
+    - status.atProvider.transitGatewayAttachmentId

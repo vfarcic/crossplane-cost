@@ -1,0 +1,21 @@
+crossplane:
+    apiGroup: lambda.aws.upbound.io
+    kind: FunctionEventInvokeConfig
+    version: v1beta2
+specFields:
+    - spec.forProvider.destinationConfig.onFailure.destination
+    - spec.forProvider.destinationConfig.onSuccess.destination
+    - spec.forProvider.functionName
+    - spec.forProvider.maximumEventAgeInSeconds
+    - spec.forProvider.maximumRetryAttempts
+    - spec.forProvider.qualifier
+    - spec.forProvider.region
+statusFields:
+    - status.atProvider.destinationConfig.onFailure.destination
+    - status.atProvider.destinationConfig.onSuccess.destination
+    - status.atProvider.functionName
+    - status.atProvider.id
+    - status.atProvider.maximumEventAgeInSeconds
+    - status.atProvider.maximumRetryAttempts
+    - status.atProvider.qualifier
+    - status.atProvider.region

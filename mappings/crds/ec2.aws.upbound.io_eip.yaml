@@ -1,0 +1,40 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: EIP
+    version: v1beta1
+specFields:
+    - spec.forProvider.address
+    - spec.forProvider.associateWithPrivateIp
+    - spec.forProvider.customerOwnedIpv4Pool
+    - spec.forProvider.domain
+    - spec.forProvider.instance
+    - spec.forProvider.ipamPoolId
+    - spec.forProvider.networkBorderGroup
+    - spec.forProvider.networkInterface
+    - spec.forProvider.publicIpv4Pool
+    - spec.forProvider.region
+    - spec.forProvider.tags
+statusFields:
+    - status.atProvider.address
+    - status.atProvider.allocationId
+    - status.atProvider.arn
+    - status.atProvider.associateWithPrivateIp
+    - status.atProvider.associationId
+    - status.atProvider.carrierIp
+    - status.atProvider.customerOwnedIp
+    - status.atProvider.customerOwnedIpv4Pool
+    - status.atProvider.domain
+    - status.atProvider.id
+    - status.atProvider.instance
+    - status.atProvider.ipamPoolId
+    - status.atProvider.networkBorderGroup
+    - status.atProvider.networkInterface
+    - status.atProvider.privateDns
+    - status.atProvider.privateIp
+    - status.atProvider.ptrRecord
+    - status.atProvider.publicDns
+    - status.atProvider.publicIp
+    - status.atProvider.publicIpv4Pool
+    - status.atProvider.region
+    - status.atProvider.tags
+    - status.atProvider.tagsAll

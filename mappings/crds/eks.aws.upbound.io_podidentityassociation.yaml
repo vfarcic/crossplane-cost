@@ -1,0 +1,27 @@
+crossplane:
+    apiGroup: eks.aws.upbound.io
+    kind: PodIdentityAssociation
+    version: v1beta1
+specFields:
+    - spec.forProvider.clusterName
+    - spec.forProvider.disableSessionTags
+    - spec.forProvider.namespace
+    - spec.forProvider.region
+    - spec.forProvider.roleArn
+    - spec.forProvider.serviceAccount
+    - spec.forProvider.tags
+    - spec.forProvider.targetRoleArn
+statusFields:
+    - status.atProvider.associationArn
+    - status.atProvider.associationId
+    - status.atProvider.clusterName
+    - status.atProvider.disableSessionTags
+    - status.atProvider.externalId
+    - status.atProvider.id
+    - status.atProvider.namespace
+    - status.atProvider.region
+    - status.atProvider.roleArn
+    - status.atProvider.serviceAccount
+    - status.atProvider.tags
+    - status.atProvider.tagsAll
+    - status.atProvider.targetRoleArn

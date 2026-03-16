@@ -1,0 +1,13 @@
+crossplane:
+    apiGroup: ec2.aws.upbound.io
+    kind: NetworkInterfaceSgAttachment
+    version: v1beta1
+specFields:
+    - spec.forProvider.networkInterfaceId
+    - spec.forProvider.region
+    - spec.forProvider.securityGroupId
+statusFields:
+    - status.atProvider.id
+    - status.atProvider.networkInterfaceId
+    - status.atProvider.region
+    - status.atProvider.securityGroupId

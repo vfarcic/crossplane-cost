@@ -1,0 +1,18 @@
+crossplane:
+    apiGroup: route53.aws.upbound.io
+    kind: TrafficPolicyInstance
+    version: v1beta1
+specFields:
+    - spec.forProvider.hostedZoneId
+    - spec.forProvider.name
+    - spec.forProvider.trafficPolicyId
+    - spec.forProvider.trafficPolicyVersion
+    - spec.forProvider.ttl
+statusFields:
+    - status.atProvider.arn
+    - status.atProvider.hostedZoneId
+    - status.atProvider.id
+    - status.atProvider.name
+    - status.atProvider.trafficPolicyId
+    - status.atProvider.trafficPolicyVersion
+    - status.atProvider.ttl

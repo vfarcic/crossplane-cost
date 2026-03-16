@@ -1,0 +1,11 @@
+crossplane:
+    apiGroup: route53.aws.upbound.io
+    kind: HostedZoneDNSSEC
+    version: v1beta1
+specFields:
+    - spec.forProvider.hostedZoneId
+    - spec.forProvider.signingStatus
+statusFields:
+    - status.atProvider.hostedZoneId
+    - status.atProvider.id
+    - status.atProvider.signingStatus
